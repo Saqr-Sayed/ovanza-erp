@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ovanza App — كل المصنع في شاشة واحدة</title>
+<meta name="description" content="Ovanza App نظام إدارة تصنيع عربي بالكامل: إنتاج وورديات، مخزون ومشتريات، جودة وصيانة، موارد بشرية ورواتب، موافقات وتقارير — على الموبايل والحاسوب.">
+<meta name="theme-color" content="#0B141D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ovanza App">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Ovanza App — كل المصنع في شاشة واحدة">
+<meta property="og:description" content="الإنتاج والمخزون والجودة والموارد البشرية والموافقات في نظام واحد. عربي بالكامل، على الموبايل والحاسوب.">
+<meta property="og:url" content="https://saqr-sayed.github.io/ovanza-app/">
+<meta property="og:image" content="https://saqr-sayed.github.io/ovanza-app/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ovanza App — كل المصنع في شاشة واحدة.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://saqr-sayed.github.io/ovanza-app/assets/og.png">
+<link rel="canonical" href="https://saqr-sayed.github.io/ovanza-app/">
+<link rel="icon" type="image/png" href="assets/app-icon.png">
+<link rel="apple-touch-icon" href="assets/app-icon.png">
+<link rel="preload" as="font" type="font/ttf" href="assets/fonts/IBMPlexSansArabic-Regular.ttf" crossorigin>
+<link rel="preload" as="font" type="font/ttf" href="assets/fonts/IBMPlexSansArabic-Bold.ttf" crossorigin>
+<link rel="preload" as="image" href="assets/screen-executive.png">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('assets/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('assets/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('assets/fonts/IBMPlexSansArabic-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#0B141D;
+  --surface:#111C27;
+  --surface-2:#16222F;
+  --line:rgba(255,255,255,.075);
+  --line-strong:rgba(255,255,255,.13);
+  --text:#F1F5F9;
+  --muted:#94A3B8;
+  --faint:#7C8DA3;
+  --brand:#137FEC;
+  --brand-dark:#0F66BD;
+  --brand-light:#5CA3F4;
+  --success:#10B981;
+  --warning:#F59E0B;
+  --danger:#F43F5E;
+  --radius:14px;
+  --shell:1200px;
+  --ease:cubic-bezier(.22,.68,.16,1);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 620px at 88% -12%, rgba(19,127,236,.16), transparent 62%),
+    radial-gradient(900px 560px at -10% 28%, rgba(19,127,236,.09), transparent 65%),
+    var(--bg);
+  color:var(--text);
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:rgba(19,127,236,.35);color:#fff}
+:focus-visible{outline:2px solid var(--brand-light);outline-offset:3px;border-radius:4px}
+section[id]{scroll-margin-top:92px}
+
+.shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:24px}
+.skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:100;background:var(--brand);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;transition:top .2s}
+.skip:focus{top:12px}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(16,185,129,.12);flex:none}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(11,20,29,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.site-header.scrolled{border-bottom-color:var(--line);background:rgba(11,20,29,.9)}
+.header-inner{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:inline-flex;align-items:center;gap:10px;flex:none}
+.brand img{width:31px;height:31px;object-fit:contain}
+.brand-name{direction:ltr;display:inline-flex;align-items:baseline;gap:6px;font-size:18px;font-weight:700;letter-spacing:-.2px;line-height:1}
+.brand-name span{color:var(--brand-light);font-weight:600;font-size:13px;letter-spacing:.6px}
+.nav{display:flex;align-items:center;gap:26px;margin-inline:auto}
+.nav a{position:relative;font-size:13.5px;color:#9FB0C2;padding-block:8px;transition:color .2s}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:1px;background:var(--brand-light);transform:scaleX(0);transform-origin:right;transition:transform .25s var(--ease)}
+.nav a:hover{color:var(--text)}
+.nav a:hover::after{transform:scaleX(1)}
+.header-actions{display:flex;align-items:center;gap:10px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding-inline:21px;border-radius:10px;border:1px solid transparent;font-size:14.5px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 32px -12px rgba(19,127,236,.75),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 16px 38px -14px rgba(19,127,236,.85)}
+.btn-ghost{border-color:var(--line-strong);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
+.btn-sm{height:38px;padding-inline:15px;font-size:13px;border-radius:8px}
+.btn-sm svg{width:15px;height:15px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 72% 78% at 58% 18%,#000 18%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse 72% 78% at 58% 18%,#000 18%,transparent 76%)}
+.hero::after{content:"";position:absolute;inset-inline-start:-12%;top:8%;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(19,127,236,.2),transparent 65%);filter:blur(70px);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:54px;align-items:center;padding-block:74px 96px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:12.5px;font-weight:600;color:#C6D5E4}
+.eyebrow .tag{color:var(--brand-light);font-family:var(--mono);font-size:11.5px;direction:ltr;letter-spacing:.5px;border:1px solid rgba(19,127,236,.3);background:rgba(19,127,236,.09);padding:2px 7px;border-radius:5px;line-height:1.5}
+h1{font-size:clamp(40px,4.7vw,65px);line-height:1.16;font-weight:700;margin:20px 0 0;letter-spacing:0}
+.hl{color:var(--brand-light);text-shadow:0 0 46px rgba(19,127,236,.35)}
+.lead{max-width:52ch;margin:20px 0 0;color:#A9B7C6;font-size:16.5px;line-height:1.95}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:8px;margin-top:24px;padding:0;list-style:none;max-width:100%}
+.chip{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);color:#C4D0DD;font-size:12.5px;line-height:1.5}
+.chip svg{width:14px;height:14px;color:var(--brand-light);flex:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
+.micro{display:flex;align-items:center;gap:7px;margin:17px 0 0;font-size:12.5px;color:var(--faint)}
+.nowrap{white-space:nowrap}
+.micro svg{width:14px;height:14px;flex:none}
+
+.hero-visual{position:relative;isolation:isolate}
+.hero-visual::before{content:"";position:absolute;inset:-50px -30px -40px;background:radial-gradient(58% 52% at 46% 42%,rgba(19,127,236,.3),transparent 72%);filter:blur(34px);z-index:-1;pointer-events:none}
+.window{position:relative;border:1px solid var(--line-strong);border-radius:14px;background:#0A121A;overflow:hidden;box-shadow:0 46px 90px -32px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.35)}
+.window-bar{position:relative;display:flex;align-items:center;gap:6px;height:35px;padding-inline:13px;background:#0D1721;border-bottom:1px solid var(--line);direction:ltr}
+.window-bar .dots{display:flex;gap:5px}
+.window-bar .dots i{width:7px;height:7px;border-radius:50%;background:#334155}
+.window-bar .dots i:nth-child(1){background:rgba(244,63,94,.6)}
+.window-bar .dots i:nth-child(2){background:rgba(245,158,11,.6)}
+.window-bar .dots i:nth-child(3){background:rgba(16,185,129,.6)}
+.window-title{position:absolute;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.4px;color:#7C8DA3;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.window-title img{width:12px;height:12px;opacity:.7}
+.window img{display:block;width:100%;object-fit:cover;object-position:top}
+.hero .window img{aspect-ratio:1200/825}
+.phone{position:absolute;left:-24px;bottom:-26px;width:136px;padding:5px;border-radius:24px;background:#0B141D;border:1px solid var(--line-strong);box-shadow:0 34px 64px -22px rgba(0,0,0,.98),0 0 0 1px rgba(0,0,0,.4)}
+.phone img{display:block;width:100%;border-radius:20px}
+.hero-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:44px;font-size:11.5px;color:var(--faint);position:relative;z-index:1}
+.hero-note svg{width:13px;height:13px}
+/* device entrance */
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy>*{animation:rise .85s var(--ease) both}
+  .hero-copy>*:nth-child(1){animation-delay:.04s}
+  .hero-copy>*:nth-child(2){animation-delay:.1s}
+  .hero-copy>*:nth-child(3){animation-delay:.16s}
+  .hero-copy>*:nth-child(4){animation-delay:.22s}
+  .hero-copy>*:nth-child(5){animation-delay:.28s}
+  .hero-copy>*:nth-child(6){animation-delay:.34s}
+  .window{animation:rise .95s .16s var(--ease) both}
+  .phone{animation:rise .95s .32s var(--ease) both}
+  .hero-note{animation:fade .9s .5s var(--ease) both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- strip ---------- */
+.strip{border-block:1px solid var(--line);background:rgba(255,255,255,.012)}
+.strip-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 26px;padding-block:15px}
+.strip span{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#8FA2B6}
+.strip span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--brand);opacity:.8}
+
+/* ---------- sections ---------- */
+.section{padding-block:92px}
+.section-head{max-width:700px;margin-bottom:38px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;color:var(--brand-light)}
+.kicker::before{content:"";width:22px;height:1px;background:var(--brand);opacity:.7}
+.kicker b{font-family:var(--mono);font-size:10.5px;color:var(--faint);font-weight:400;letter-spacing:1px}
+h2{font-size:clamp(26px,3.1vw,39px);line-height:1.4;font-weight:700;margin:15px 0 0}
+.section-lead{margin:14px 0 0;color:var(--muted);font-size:15.5px;line-height:1.9;max-width:62ch}
+
+.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;padding:26px 24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(30,41,59,.34),rgba(13,23,33,.6));transition:border-color .25s,transform .25s var(--ease),background .25s}
+.card:hover{border-color:rgba(19,127,236,.38);transform:translateY(-2px);background:linear-gradient(180deg,rgba(30,41,59,.5),rgba(13,23,33,.7))}
+.card-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:rgba(19,127,236,.11);border:1px solid rgba(19,127,236,.18);color:var(--brand-light);margin-bottom:19px}
+.card-icon svg{width:21px;height:21px}
+.card h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.55}
+.card p{margin:8px 0 0;font-size:13.8px;line-height:1.9;color:var(--muted)}
+.idx{position:absolute;top:24px;inset-inline-end:24px;font-family:var(--mono);font-size:10.5px;color:#43546A;letter-spacing:1px;direction:ltr}
+.verdict{display:flex;align-items:flex-start;gap:12px;margin-top:16px;padding:18px 20px;border:1px solid var(--line);border-inline-start:2px solid var(--brand);border-radius:10px;background:rgba(19,127,236,.05);color:#C5D2DF;font-size:14px;line-height:1.85}
+.verdict svg{width:18px;height:18px;color:var(--brand-light);flex:none;margin-top:3px}
+.verdict b{color:var(--text);font-weight:600}
+
+/* ---------- solution ---------- */
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cap{position:relative;padding:26px 24px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(17,28,39,.55);transition:border-color .25s,transform .25s var(--ease),background .25s}
+.cap:hover{border-color:rgba(19,127,236,.36);transform:translateY(-2px);background:rgba(20,33,46,.8)}
+.cap .card-icon{margin-bottom:18px}
+.cap h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.55}
+.cap p{margin:8px 0 0;font-size:13.7px;line-height:1.9;color:var(--muted)}
+.cap-wide{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:24px 26px}
+.cap-wide .card-icon{margin:0;flex:none}
+.cap-wide .cap-body{display:flex;align-items:center;gap:22px;flex:1;flex-wrap:wrap}
+.cap-wide h3{min-width:160px}
+.cap-wide p{max-width:62ch;margin:0}
+.cap-tags{display:flex;gap:7px;flex-wrap:wrap;margin:0;padding:0;list-style:none;margin-inline-start:auto}
+.cap-tags li{font-size:11.5px;color:#9FB0C2;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:rgba(255,255,255,.02)}
+
+/* ---------- screens ---------- */
+.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.shot{grid-column:span 6;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);transition:border-color .25s}
+.shot:hover{border-color:var(--line-strong)}
+.shot.wide{grid-column:span 7}
+.shot.phone-shot{grid-column:span 5}
+.shot img{display:block;width:100%;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:#0A121A}
+.shot.wide img{aspect-ratio:1200/790}
+.shot.half img{aspect-ratio:1200/920}
+figcaption{padding:15px 18px 17px}
+figcaption h3{margin:0;font-size:14.5px;font-weight:600;line-height:1.55}
+figcaption p{margin:4px 0 0;font-size:12.6px;line-height:1.75;color:var(--muted)}
+.phone-stage{display:grid;place-items:center;padding:26px 20px 28px;border-bottom:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%,rgba(19,127,236,.12),transparent 70%)}
+.phone.big{position:static;width:186px;bottom:auto;left:auto;animation:none}
+.split{display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:center;margin-top:52px;padding-top:52px;border-top:1px solid var(--line)}
+.split h3{margin:0;font-size:clamp(22px,2.4vw,29px);line-height:1.5;font-weight:700}
+.split p{margin:12px 0 0;color:var(--muted);font-size:14.5px;line-height:1.95}
+.checklist{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.checklist li{display:flex;align-items:flex-start;gap:9px;font-size:13.6px;color:#C4D0DD}
+.checklist svg{width:16px;height:16px;color:var(--success);flex:none;margin-top:3px}
+.split .window img{aspect-ratio:1200/820}
+.data-note{display:flex;align-items:center;gap:6px;margin:22px 0 0;font-size:11.5px;color:var(--faint)}
+.data-note svg{width:13px;height:13px;flex:none}
+
+/* ---------- why ---------- */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.why{background:linear-gradient(180deg,#0E1924,#0C1620);padding:30px 28px;position:relative}
+.why .num{font-family:var(--mono);font-size:10.5px;color:#43546A;letter-spacing:1px;direction:ltr;display:block}
+.why .card-icon{margin:15px 0 16px;width:38px;height:38px}
+.why h3{margin:0;font-size:16px;font-weight:600}
+.why p{margin:8px 0 0;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.why p b{color:#CBD6E2;font-weight:600}
+
+/* ---------- cta ---------- */
+.cta-wrap{padding-block:8px 96px}
+.cta{position:relative;overflow:hidden;border:1px solid rgba(19,127,236,.28);border-radius:20px;padding:56px 40px;text-align:center;background:radial-gradient(720px 320px at 50% -20%,rgba(19,127,236,.3),transparent 72%),linear-gradient(180deg,#0F1B27,#0B141D)}
+.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(19,127,236,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(19,127,236,.07) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 100% at 50% 0%,#000,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 70% 100% at 50% 0%,#000,transparent 78%);pointer-events:none}
+.cta>*{position:relative}
+.cta .kicker{justify-content:center}
+.cta .kicker::before{display:none}
+.cta h2{margin-top:12px;font-size:clamp(26px,3.2vw,38px)}
+.cta p{max-width:58ch;margin:14px auto 0;color:var(--muted);font-size:15px;line-height:1.95}
+.cta-foot{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.cta-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(19,127,236,.3);background:rgba(19,127,236,.08);color:var(--brand-light);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.cta-pill svg{width:15px;height:15px}
+.cta-ver{font-family:var(--mono);font-size:11px;color:var(--faint);direction:ltr}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--line);padding-block:28px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:11px}
+.footer-brand img{width:26px;height:26px;opacity:.9}
+.footer-brand div{display:flex;flex-direction:column;line-height:1.4}
+.footer-brand b{direction:ltr;font-size:14px;font-weight:700;letter-spacing:-.1px}
+.footer-brand small{font-size:11.5px;color:var(--faint)}
+.footer-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
+.footer-meta i{width:3px;height:3px;border-radius:50%;background:#334155;display:inline-block}
+.footer-meta .mono{font-family:var(--mono);direction:ltr;font-size:10.5px}
+
+/* ---------- reveal ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+  .js [data-reveal].in{opacity:1;transform:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:58px;padding-block:58px 88px}
+  .hero-copy{max-width:640px}
+  .hero-visual{max-width:660px;width:100%;margin-inline:auto}
+  .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cap-wide .cap-body{display:block}
+  .cap-wide p{margin-top:6px}
+  .cap-tags{margin-inline-start:0;margin-top:12px}
+  .split{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .header-actions{margin-inline-start:auto}
+  .section{padding-block:76px}
+}
+@media (max-width:760px){
+  .shell{padding-inline:20px}
+  .header-inner{height:64px;gap:12px}
+  .btn-sm{height:36px;padding-inline:12px}
+  .hero-grid{padding-block:46px 78px;gap:48px}
+  .hero .window img{aspect-ratio:1200/880}
+  .phone{width:104px;left:-8px;bottom:-18px;padding:4px;border-radius:18px}
+  .phone img{border-radius:15px}
+  .hero-note{margin-top:34px}
+  .cards-3{grid-template-columns:1fr}
+  .cards-3 .card{display:grid;grid-template-columns:42px 1fr;gap:0 16px;align-items:start}
+  .cards-3 .card-icon{grid-row:span 2;margin-bottom:0}
+  .cards-3 .idx{display:none}
+  .verdict{font-size:13.3px}
+  .shot.wide,.shot.half{grid-column:span 12}
+  .shot.phone-shot{grid-column:span 12}
+  .why-grid{grid-template-columns:1fr}
+  .why{padding:24px 22px}
+  .cta{padding:42px 24px}
+  .cta-wrap{padding-block:0 76px}
+  .data-note{line-height:1.6}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:14px}
+}
+@media (max-width:560px){
+  h1{font-size:clamp(36px,10.5vw,46px)}
+  .lead{font-size:15.3px}
+  .hero-actions{display:grid;grid-template-columns:1fr;gap:9px}
+  .hero-actions .btn{width:100%}
+  .caps{grid-template-columns:1fr}
+  .cap-wide{padding:22px}
+  .cap-wide .card-icon{margin-bottom:14px}
+  .cap-wide .cap-body{display:block}
+  .screens-grid{gap:12px}
+  figcaption{padding:13px 14px 15px}
+  .section{padding-block:66px}
+  .section-head{margin-bottom:28px}
+  .strip-inner{gap:6px 16px;padding-block:13px}
+  .strip span{font-size:11.5px}
+  .cta h2{font-size:25px}
+  .header-actions .btn{padding-inline:11px}
+  .cta-foot{flex-direction:column;gap:8px}
+  .footer-meta{gap:8px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطى إلى المحتوى</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="shell header-inner">
+    <a class="brand" href="#top" aria-label="Ovanza App — الرئيسية">
+      <img src="assets/mark.png" width="31" height="31" alt="">
+      <span class="brand-name">Ovanza <span>App</span></span>
+    </a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#problem">المشكلة</a>
+      <a href="#how">الحل</a>
+      <a href="#screens">الشاشات</a>
+      <a href="#why">ليه Ovanza</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="#screens">
+        <span>شوف التطبيق</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot-live"></span> نظام إدارة التصنيع <span class="tag">v1.0.2</span></p>
+        <h1>كل المصنع<br>في <span class="hl">شاشة واحدة</span>.</h1>
+        <p class="lead">الإنتاج، المخزون، الجودة، الموارد البشرية، والموافقات — في نظام واحد. عربي بالكامل، وبيشتغل على الموبايل والحاسوب بنفس الحساب.</p>
+        <ul class="chips">
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg> عربي وRTL</li>
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 20h6M9 14v6"/><rect x="17" y="9" width="5" height="11" rx="1.6"/></svg> موبايل + حاسوب</li>
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg> صلاحيات لكل دور</li>
+          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.3M15 10.2a10 10 0 0 1 4 2.3"/><path d="M12 20h.01"/></svg> شغل أوفلاين</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#screens">
+            شوف الشاشات
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#how">إزاي بيشتغل؟</a>
+        </div>
+        <p class="micro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5.5h4"/></svg>
+          نفس الحساب، نفس البيانات — من المكتب أو من جنب الخط.
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="window">
+          <div class="window-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-title"><img src="assets/mark.png" alt="" width="12" height="12">Ovanza App</span>
+          </div>
+          <img src="assets/screen-executive.png" width="1200" height="1000" alt="لوحة القيادة التنفيذية في Ovanza App: مؤشرات المخزون والحضور والجودة والإنتاج، وكفاءة المعدات، وتنبيهات الصيانة ونقص الخامات." fetchpriority="high" decoding="async">
+        </div>
+        <div class="phone">
+          <img src="assets/screen-phone-home.png" width="390" height="1000" alt="الشاشة الرئيسية للموظف على الموبايل: الحضور، الرصيد، الطلبات، والرواتب." decoding="async">
+        </div>
+        <p class="hero-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+          من شاشات التطبيق — بيانات تجريبية للعرض.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-label="وحدات النظام">
+    <div class="shell strip-inner">
+      <span>الإنتاج والورديات</span>
+      <span>المخزون والمشتريات</span>
+      <span>الجودة والصيانة</span>
+      <span>الموارد البشرية والرواتب</span>
+      <span>الموافقات</span>
+      <span>التقارير</span>
+      <span>المجتمع والشات</span>
+    </div>
+  </div>
+
+  <section class="section" id="problem">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="kicker"><b>01</b> المشكلة</p>
+        <h2>المشكلة مش إن المصنع شغال…<br>إن البيانات متفرقة.</h2>
+        <p class="section-lead">كل قسم عنده ملف، وكل إدارة عندها نسخة. ولما حد يسأل «إيه آخر رقم؟»، بتبدأ رحلة البحث في الإكسل والورق والجروبات.</p>
+      </div>
+
+      <div class="cards-3">
+        <article class="card" data-reveal>
+          <span class="idx">01</span>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <h3>إكسل وورق وواتساب</h3>
+          <p>أرقام الإنتاج والمخزون مبعترة بين ملفات وجروبات، وكل حد عنده نسخة مختلفة من الحقيقة.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.06s">
+          <span class="idx">02</span>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 9h6M9 13h6M9 17h4"/></svg></span>
+          <h3>متابعة بالكلام</h3>
+          <p>مين استلم الخامة؟ الطلب اتعمد ولا لسه؟ الحالة بتتسأل عليها بدل ما تكون ظاهرة قدامك.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.12s">
+          <span class="idx">03</span>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>قرارات بعد ما الوقت يفوت</h3>
+          <p>نقص المخزون أو مشكلة الجودة بتظهر في تقرير آخر الشهر — بعد ما يكون أثرها حصل بالفعل.</p>
+        </article>
+      </div>
+
+      <div class="verdict" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5v8l-7 5-7-5V8Z"/></svg>
+        <span><b>النتيجة:</b> وقت بيضيع في السؤال، وقرارات مبنية على أقدم رقم. Ovanza App بيجمع الكل على مصدر واحد.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="padding-top:0">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="kicker"><b>02</b> الحل</p>
+        <h2>من استلام الخامة لحد الراتب<br>— نظام واحد.</h2>
+        <p class="section-lead">كل وحدة بتحل جزء، والوحدات بتتكلم مع بعض: طلب الشراء بيأثر على المخزون، الاعتماد بيوصل لصاحبه، والتقرير بيتحدّث من غير ما تجمّع ملفات.</p>
+      </div>
+
+      <div class="caps">
+        <article class="cap" data-reveal>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V10l5 3v-3l5 3V6h6v15"/><path d="M16 10h1M16 14h1M7 16h1"/></svg></span>
+          <h3>الإنتاج والورديات</h3>
+          <p>خطوط وورديات، تسجيل الإنتاج والهالك، وصرف الخامات من نفس الشاشة — من غير دفاتر جانبية.</p>
+        </article>
+        <article class="cap" data-reveal style="--d:.05s">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
+          <h3>المخزون والمشتريات</h3>
+          <p>أرصدة ودفعات وتواريخ صلاحية، حد أدنى وتنبيهات، وأوامر شراء باعتماد — قبل ما الخامة تخلص.</p>
+        </article>
+        <article class="cap" data-reveal style="--d:.1s">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>الجودة والصيانة</h3>
+          <p>فحوصات وسجلات جودة، بلاغات أعطال، وصيانة وقائية بمواعيدها — قبل ما الخط يقف.</p>
+        </article>
+        <article class="cap" data-reveal style="--d:.15s">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3.2"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 5.2a3.2 3.2 0 0 1 0 5.6"/></svg></span>
+          <h3>الموارد البشرية والرواتب</h3>
+          <p>حضور وإجازات وأذونات وسلف، ورواتب محسوبة على بيانات الشهر — مش على ملف خارجي.</p>
+        </article>
+        <article class="cap" data-reveal style="--d:.2s">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
+          <h3>الموافقات</h3>
+          <p>الإجازة والسلفة والشراء والصيانة في مركز واحد؛ اعتماد أو رفض بسبب واضح، وكل خطوة متسجلة.</p>
+        </article>
+        <article class="cap" data-reveal style="--d:.25s">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>التقارير</h3>
+          <p>أرقام الإنتاج والتكلفة والجودة في تقارير جاهزة — بدل ما تتجمّع آخر الشهر.</p>
+        </article>
+        <article class="cap cap-wide" data-reveal>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.6A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>
+          <div class="cap-body">
+            <h3>المجتمع والشات</h3>
+            <p>إعلانات الشركة، محادثات الفرق، وتنبيهات التشغيل — التواصل جوه النظام، مش في جروبات متفرقة.</p>
+            <ul class="cap-tags"><li>إعلانات</li><li>شات فرق</li><li>تنبيهات</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens" style="padding-top:0">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="kicker"><b>03</b> من جوّه التطبيق</p>
+        <h2>دي شاشات حقيقية<br>من التطبيق.</h2>
+        <p class="section-lead">نفس الواجهة اللي بتشتغل عليها — عربي، RTL، وبأرقام مصرية. الصور ببيانات تجريبية للعرض.</p>
+      </div>
+
+      <div class="shots">
+        <figure class="shot wide" data-reveal>
+          <img src="assets/screen-executive.png" width="1200" height="1000" alt="لوحة القيادة التنفيذية: قيمة المخزون، نسبة الحضور، معدل الجودة، الإنتاج الفعلي، وكفاءة المعدات." loading="lazy" decoding="async">
+          <figcaption>
+            <h3>لوحة القيادة التنفيذية</h3>
+            <p>الإنتاج والجودة والحضور وقيمة المخزون في نظرة واحدة — مع تنبيهات الصيانة ونقص الخامات.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot phone-shot" data-reveal style="--d:.06s">
+          <div class="phone-stage">
+            <div class="phone big">
+              <img src="assets/screen-phone-home.png" width="390" height="1000" alt="شاشة الموظف على الموبايل: الحضور، رصيد الإجازات، الطلبات، وآخر راتب." loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <h3>شاشة الموظف</h3>
+            <p>حضوره وطلباته وراتبه ومهامه اليومية… كلها من الموبايل.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot half" data-reveal>
+          <img src="assets/screen-inventory.png" width="1200" height="1000" alt="شاشة المخزون: أرصدة الأصناف، الدفعات، وتنبيه بانتهاء الصلاحية." loading="lazy" decoding="async">
+          <figcaption>
+            <h3>المخزون</h3>
+            <p>أرصدة ودفعات وتنبيه صلاحية قبل ما الخامة تنتهي — مع حد أدنى لكل صنف.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot half" data-reveal style="--d:.06s">
+          <img src="assets/screen-production.png" width="1200" height="1000" alt="شاشة الإنتاج: حالة خطوط الإنتاج والورديات وإجراءات سريعة للمشرف." loading="lazy" decoding="async">
+          <figcaption>
+            <h3>الإنتاج</h3>
+            <p>حالة كل خط ووردية في اللحظة، مع إجراءات سريعة للمشرف: هالك، صرف خامات، وبلاغ عطل.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="split">
+        <div data-reveal>
+          <p class="kicker"><b>04</b> الموافقات</p>
+          <h3>الموافقة مش محتاجة تلف على الجروبات.</h3>
+          <p>كل طلب بيوصل لصاحب القرار في مركز واحد: إجازة، سلفة، شراء، صيانة. يعتمد أو يرفض بسبب واضح — وكل خطوة متسجلة.</p>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> الطلب بيظهر لصاحب الصلاحية بس</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> اعتماد أو رفض مع سبب موثّق</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> سجل كامل للطلبات والقرارات</li>
+          </ul>
+        </div>
+        <div class="window" data-reveal style="--d:.08s">
+          <div class="window-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-title"><img src="assets/mark.png" alt="" width="12" height="12">Ovanza App</span>
+          </div>
+          <img src="assets/screen-approvals.png" width="1200" height="1000" alt="مركز الموافقات: طلبات إجازة وسلفة وشراء وصيانة بانتظار القرار." loading="lazy" decoding="async">
+        </div>
+      </div>
+      <p class="data-note" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        الشاشات من نسخة 1.0.2 — الأسماء والأرقام تجريبية للعرض.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="why" style="padding-top:0">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="kicker"><b>05</b> ليه Ovanza App</p>
+        <h2>مصمم لمصنع مصري…<br>مش مترجم لمصنع تاني.</h2>
+        <p class="section-lead">مش بس واجهة عربية. طريقة الشغل نفسها مبنية على اللي بيحصل في مصنع فعلي: ورديات، أذونات، اعتمادات، ونت بيقطع.</p>
+      </div>
+
+      <div class="why-grid">
+        <article class="why" data-reveal>
+          <span class="num">01</span>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 5v6M16 12v7"/></svg></span>
+          <h3>عربي من أول شاشة</h3>
+          <p>واجهة RTL، أسماء شهور عربية، و<b>جنيه مصري</b> في كل رقم. التدريب بياخد دقايق، مش أيام.</p>
+        </article>
+        <article class="why" data-reveal style="--d:.05s">
+          <span class="num">02</span>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 20h6M9 14v6"/><rect x="17" y="9" width="5" height="11" rx="1.6"/></svg></span>
+          <h3>نفس الحساب على الموبايل والحاسوب</h3>
+          <p>المدير يتابع من المكتب، والمشرف يسجّل من جنب الخط. <b>نفس البيانات والصلاحيات</b> على الشاشتين.</p>
+        </article>
+        <article class="why" data-reveal style="--d:.1s">
+          <span class="num">03</span>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg></span>
+          <h3>كل دور يشوف اللي يخصه</h3>
+          <p>صلاحيات على مستوى الشاشة والإجراء، والقرارات مربوطة بصاحبها. <b>مفيش باب خلفي</b> للبيانات.</p>
+        </article>
+        <article class="why" data-reveal style="--d:.15s">
+          <span class="num">04</span>
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.3M15 10.2a10 10 0 0 1 4 2.3"/><path d="M12 20h.01"/></svg></span>
+          <h3>بيشتغل حتى لو النت قطع</h3>
+          <p>البيانات الأساسية متاحة أوفلاين، وبتتزامن أول ما الاتصال يرجع — <b>من غير ما الشغل يقف</b>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-wrap">
+    <div class="shell">
+      <section class="cta" id="contact" aria-labelledby="cta-title">
+        <p class="kicker">جاهز للتجربة</p>
+        <h2 id="cta-title">عايز تشوفها على <span class="nowrap">بيانات مصنعك؟</span></h2>
+        <p>رد على الرسالة اللي وصلتك على الواتساب، وأنا أجهزلك حساب تجريبي وأمشي معاك في أول دورة كاملة: طلب، اعتماد، تنفيذ، تقرير.</p>
+        <div class="cta-foot">
+          <span class="cta-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.6A8.5 8.5 0 1 1 21 12Z"/></svg>
+            Ovanza App
+          </span>
+          <span class="cta-ver">v1.0.2</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <img src="assets/mark.png" width="26" height="26" alt="">
+      <div>
+        <b>Ovanza App</b>
+        <small>نظام إدارة عمليات التصنيع</small>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 Ovanza</span>
+      <i aria-hidden="true"></i>
+      <span>صُنع في مصر</span>
+      <i aria-hidden="true"></i>
+      <span class="mono">v1.0.2</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var header = document.getElementById('siteHeader');
+  var onScroll = function () {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var items = document.querySelectorAll('[data-reveal]');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
