@@ -1,670 +1,1195 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ovanza App — كل المصنع في شاشة واحدة</title>
-<meta name="description" content="Ovanza App نظام إدارة تصنيع عربي بالكامل: إنتاج وورديات، ومخزون ومشتريات، وجودة وصيانة، وموارد بشرية ورواتب، وموافقات وتقارير — على الهاتف المحمول والحاسوب.">
-<meta name="theme-color" content="#0B141D">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Ovanza App">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="Ovanza App — كل المصنع في شاشة واحدة">
-<meta property="og:description" content="الإنتاج والمخزون والجودة والموارد البشرية والموافقات في نظام واحد. عربي بالكامل، على الهاتف المحمول والحاسوب.">
-<meta property="og:url" content="https://saqr-sayed.github.io/ovanza-app/">
-<meta property="og:image" content="https://saqr-sayed.github.io/ovanza-app/assets/og.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ovanza App — كل المصنع في شاشة واحدة.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://saqr-sayed.github.io/ovanza-app/assets/og.png">
-<link rel="canonical" href="https://saqr-sayed.github.io/ovanza-app/">
-<link rel="icon" type="image/png" href="assets/app-icon.png">
-<link rel="apple-touch-icon" href="assets/app-icon.png">
-<link rel="preload" as="font" type="font/ttf" href="assets/fonts/IBMPlexSansArabic-Regular.ttf" crossorigin>
-<link rel="preload" as="font" type="font/ttf" href="assets/fonts/IBMPlexSansArabic-Bold.ttf" crossorigin>
-<link rel="preload" as="image" href="assets/screen-executive.png">
-<script>document.documentElement.classList.add('js')</script>
-<style>
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('assets/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('assets/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('assets/fonts/IBMPlexSansArabic-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-
-:root{
-  --bg:#0B141D;
-  --surface:#111C27;
-  --surface-2:#16222F;
-  --line:rgba(255,255,255,.075);
-  --line-strong:rgba(255,255,255,.13);
-  --text:#F1F5F9;
-  --muted:#94A3B8;
-  --faint:#7C8DA3;
-  --brand:#137FEC;
-  --brand-dark:#0F66BD;
-  --brand-light:#5CA3F4;
-  --success:#10B981;
-  --warning:#F59E0B;
-  --danger:#F43F5E;
-  --radius:14px;
-  --shell:1200px;
-  --ease:cubic-bezier(.22,.68,.16,1);
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{
-  margin:0;
-  background:
-    radial-gradient(1100px 620px at 88% -12%, rgba(19,127,236,.16), transparent 62%),
-    radial-gradient(900px 560px at -10% 28%, rgba(19,127,236,.09), transparent 65%),
-    var(--bg);
-  color:var(--text);
-  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
-  font-size:16px;
-  line-height:1.7;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-img{max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-::selection{background:rgba(19,127,236,.35);color:#fff}
-:focus-visible{outline:2px solid var(--brand-light);outline-offset:3px;border-radius:4px}
-section[id]{scroll-margin-top:92px}
-
-.shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:24px}
-.skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:100;background:var(--brand);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;transition:top .2s}
-.skip:focus{top:12px}
-.dot-live{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(16,185,129,.12);flex:none}
-
-/* ---------- header ---------- */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(11,20,29,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
-.site-header.scrolled{border-bottom-color:var(--line);background:rgba(11,20,29,.9)}
-.header-inner{display:flex;align-items:center;gap:28px;height:72px}
-.brand{display:inline-flex;align-items:center;gap:10px;flex:none}
-.brand img{width:31px;height:31px;object-fit:contain}
-.brand-name{direction:ltr;display:inline-flex;align-items:baseline;gap:6px;font-size:18px;font-weight:700;letter-spacing:-.2px;line-height:1}
-.brand-name span{color:var(--brand-light);font-weight:600;font-size:13px;letter-spacing:.6px}
-.nav{display:flex;align-items:center;gap:26px;margin-inline:auto}
-.nav a{position:relative;font-size:13.5px;color:#9FB0C2;padding-block:8px;transition:color .2s}
-.nav a::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:1px;background:var(--brand-light);transform:scaleX(0);transform-origin:right;transition:transform .25s var(--ease)}
-.nav a:hover{color:var(--text)}
-.nav a:hover::after{transform:scaleX(1)}
-.header-actions{display:flex;align-items:center;gap:10px}
-
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding-inline:21px;border-radius:10px;border:1px solid transparent;font-size:14.5px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s}
-.btn svg{width:17px;height:17px;flex:none}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 32px -12px rgba(19,127,236,.75),inset 0 1px 0 rgba(255,255,255,.14)}
-.btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 16px 38px -14px rgba(19,127,236,.85)}
-.btn-ghost{border-color:var(--line-strong);color:var(--text);background:rgba(255,255,255,.02)}
-.btn-ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
-.btn-sm{height:38px;padding-inline:15px;font-size:13px;border-radius:8px}
-.btn-sm svg{width:15px;height:15px}
-
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 72% 78% at 58% 18%,#000 18%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse 72% 78% at 58% 18%,#000 18%,transparent 76%)}
-.hero::after{content:"";position:absolute;inset-inline-start:-12%;top:8%;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(19,127,236,.2),transparent 65%);filter:blur(70px);pointer-events:none}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:54px;align-items:center;padding-block:74px 96px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:12.5px;font-weight:600;color:#C6D5E4}
-.eyebrow .tag{color:var(--brand-light);font-family:var(--mono);font-size:11.5px;direction:ltr;letter-spacing:.5px;border:1px solid rgba(19,127,236,.3);background:rgba(19,127,236,.09);padding:2px 7px;border-radius:5px;line-height:1.5}
-h1{font-size:clamp(40px,4.7vw,65px);line-height:1.16;font-weight:700;margin:20px 0 0;letter-spacing:0}
-.hl{color:var(--brand-light);text-shadow:0 0 46px rgba(19,127,236,.35)}
-.lead{max-width:52ch;margin:20px 0 0;color:#A9B7C6;font-size:16.5px;line-height:1.95}
-.chips{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:8px;margin-top:24px;padding:0;list-style:none;max-width:100%}
-.chip{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);color:#C4D0DD;font-size:12.5px;line-height:1.5}
-.chip svg{width:14px;height:14px;color:var(--brand-light);flex:none}
-.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
-.micro{display:flex;align-items:center;gap:7px;margin:17px 0 0;font-size:12.5px;color:var(--faint)}
-.nowrap{white-space:nowrap}
-.micro svg{width:14px;height:14px;flex:none}
-
-.hero-visual{position:relative;isolation:isolate}
-.hero-visual::before{content:"";position:absolute;inset:-50px -30px -40px;background:radial-gradient(58% 52% at 46% 42%,rgba(19,127,236,.3),transparent 72%);filter:blur(34px);z-index:-1;pointer-events:none}
-.window{position:relative;border:1px solid var(--line-strong);border-radius:14px;background:#0A121A;overflow:hidden;box-shadow:0 46px 90px -32px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.35)}
-.window-bar{position:relative;display:flex;align-items:center;gap:6px;height:35px;padding-inline:13px;background:#0D1721;border-bottom:1px solid var(--line);direction:ltr}
-.window-bar .dots{display:flex;gap:5px}
-.window-bar .dots i{width:7px;height:7px;border-radius:50%;background:#334155}
-.window-bar .dots i:nth-child(1){background:rgba(244,63,94,.6)}
-.window-bar .dots i:nth-child(2){background:rgba(245,158,11,.6)}
-.window-bar .dots i:nth-child(3){background:rgba(16,185,129,.6)}
-.window-title{position:absolute;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.4px;color:#7C8DA3;display:flex;align-items:center;gap:5px;white-space:nowrap}
-.window-title img{width:12px;height:12px;opacity:.7}
-.window img{display:block;width:100%;object-fit:cover;object-position:top}
-.hero .window img{aspect-ratio:1200/825}
-.phone{position:absolute;left:-24px;bottom:-26px;width:136px;padding:5px;border-radius:24px;background:#0B141D;border:1px solid var(--line-strong);box-shadow:0 34px 64px -22px rgba(0,0,0,.98),0 0 0 1px rgba(0,0,0,.4)}
-.phone img{display:block;width:100%;border-radius:20px}
-.hero-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:44px;font-size:11.5px;color:var(--faint);position:relative;z-index:1}
-.hero-note svg{width:13px;height:13px}
-/* device entrance */
-@media (prefers-reduced-motion:no-preference){
-  .hero-copy>*{animation:rise .85s var(--ease) both}
-  .hero-copy>*:nth-child(1){animation-delay:.04s}
-  .hero-copy>*:nth-child(2){animation-delay:.1s}
-  .hero-copy>*:nth-child(3){animation-delay:.16s}
-  .hero-copy>*:nth-child(4){animation-delay:.22s}
-  .hero-copy>*:nth-child(5){animation-delay:.28s}
-  .hero-copy>*:nth-child(6){animation-delay:.34s}
-  .window{animation:rise .95s .16s var(--ease) both}
-  .phone{animation:rise .95s .32s var(--ease) both}
-  .hero-note{animation:fade .9s .5s var(--ease) both}
-}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-
-/* ---------- strip ---------- */
-.strip{border-block:1px solid var(--line);background:rgba(255,255,255,.012)}
-.strip-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 26px;padding-block:15px}
-.strip span{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#8FA2B6}
-.strip span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--brand);opacity:.8}
-
-/* ---------- sections ---------- */
-.section{padding-block:92px}
-.section-head{max-width:700px;margin-bottom:38px}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;color:var(--brand-light)}
-.kicker::before{content:"";width:22px;height:1px;background:var(--brand);opacity:.7}
-.kicker b{font-family:var(--mono);font-size:10.5px;color:var(--faint);font-weight:400;letter-spacing:1px}
-h2{font-size:clamp(26px,3.1vw,39px);line-height:1.4;font-weight:700;margin:15px 0 0}
-.section-lead{margin:14px 0 0;color:var(--muted);font-size:15.5px;line-height:1.9;max-width:62ch}
-
-.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{position:relative;padding:26px 24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(30,41,59,.34),rgba(13,23,33,.6));transition:border-color .25s,transform .25s var(--ease),background .25s}
-.card:hover{border-color:rgba(19,127,236,.38);transform:translateY(-2px);background:linear-gradient(180deg,rgba(30,41,59,.5),rgba(13,23,33,.7))}
-.card-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:rgba(19,127,236,.11);border:1px solid rgba(19,127,236,.18);color:var(--brand-light);margin-bottom:19px}
-.card-icon svg{width:21px;height:21px}
-.card h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.55}
-.card p{margin:8px 0 0;font-size:13.8px;line-height:1.9;color:var(--muted)}
-.idx{position:absolute;top:24px;inset-inline-end:24px;font-family:var(--mono);font-size:10.5px;color:#43546A;letter-spacing:1px;direction:ltr}
-.verdict{display:flex;align-items:flex-start;gap:12px;margin-top:16px;padding:18px 20px;border:1px solid var(--line);border-inline-start:2px solid var(--brand);border-radius:10px;background:rgba(19,127,236,.05);color:#C5D2DF;font-size:14px;line-height:1.85}
-.verdict svg{width:18px;height:18px;color:var(--brand-light);flex:none;margin-top:3px}
-.verdict b{color:var(--text);font-weight:600}
-
-/* ---------- solution ---------- */
-.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cap{position:relative;padding:26px 24px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(17,28,39,.55);transition:border-color .25s,transform .25s var(--ease),background .25s}
-.cap:hover{border-color:rgba(19,127,236,.36);transform:translateY(-2px);background:rgba(20,33,46,.8)}
-.cap .card-icon{margin-bottom:18px}
-.cap h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.55}
-.cap p{margin:8px 0 0;font-size:13.7px;line-height:1.9;color:var(--muted)}
-.cap-wide{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:24px 26px}
-.cap-wide .card-icon{margin:0;flex:none}
-.cap-wide .cap-body{display:flex;align-items:center;gap:22px;flex:1;flex-wrap:wrap}
-.cap-wide h3{min-width:160px}
-.cap-wide p{max-width:62ch;margin:0}
-.cap-tags{display:flex;gap:7px;flex-wrap:wrap;margin:0;padding:0;list-style:none;margin-inline-start:auto}
-.cap-tags li{font-size:11.5px;color:#9FB0C2;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:rgba(255,255,255,.02)}
-
-/* ---------- screens ---------- */
-.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.shot{grid-column:span 6;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);transition:border-color .25s}
-.shot:hover{border-color:var(--line-strong)}
-.shot.wide{grid-column:span 7}
-.shot.phone-shot{grid-column:span 5}
-.shot img{display:block;width:100%;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:#0A121A}
-.shot.wide img{aspect-ratio:1200/790}
-.shot.half img{aspect-ratio:1200/920}
-figcaption{padding:15px 18px 17px}
-figcaption h3{margin:0;font-size:14.5px;font-weight:600;line-height:1.55}
-figcaption p{margin:4px 0 0;font-size:12.6px;line-height:1.75;color:var(--muted)}
-.phone-stage{display:grid;place-items:center;padding:26px 20px 28px;border-bottom:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%,rgba(19,127,236,.12),transparent 70%)}
-.phone.big{position:static;width:186px;bottom:auto;left:auto;animation:none}
-.split{display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:center;margin-top:52px;padding-top:52px;border-top:1px solid var(--line)}
-.split h3{margin:0;font-size:clamp(22px,2.4vw,29px);line-height:1.5;font-weight:700}
-.split p{margin:12px 0 0;color:var(--muted);font-size:14.5px;line-height:1.95}
-.checklist{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
-.checklist li{display:flex;align-items:flex-start;gap:9px;font-size:13.6px;color:#C4D0DD}
-.checklist svg{width:16px;height:16px;color:var(--success);flex:none;margin-top:3px}
-.split .window img{aspect-ratio:1200/820}
-.data-note{display:flex;align-items:center;gap:6px;margin:22px 0 0;font-size:11.5px;color:var(--faint)}
-.data-note svg{width:13px;height:13px;flex:none}
-
-/* ---------- why ---------- */
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.why{background:linear-gradient(180deg,#0E1924,#0C1620);padding:30px 28px;position:relative}
-.why .num{font-family:var(--mono);font-size:10.5px;color:#43546A;letter-spacing:1px;direction:ltr;display:block}
-.why .card-icon{margin:15px 0 16px;width:38px;height:38px}
-.why h3{margin:0;font-size:16px;font-weight:600}
-.why p{margin:8px 0 0;font-size:13.5px;line-height:1.9;color:var(--muted)}
-.why p b{color:#CBD6E2;font-weight:600}
-
-/* ---------- cta ---------- */
-.cta-wrap{padding-block:8px 96px}
-.cta{position:relative;overflow:hidden;border:1px solid rgba(19,127,236,.28);border-radius:20px;padding:56px 40px;text-align:center;background:radial-gradient(720px 320px at 50% -20%,rgba(19,127,236,.3),transparent 72%),linear-gradient(180deg,#0F1B27,#0B141D)}
-.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(19,127,236,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(19,127,236,.07) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 100% at 50% 0%,#000,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 70% 100% at 50% 0%,#000,transparent 78%);pointer-events:none}
-.cta>*{position:relative}
-.cta .kicker{justify-content:center}
-.cta .kicker::before{display:none}
-.cta h2{margin-top:12px;font-size:clamp(26px,3.2vw,38px)}
-.cta p{max-width:58ch;margin:14px auto 0;color:var(--muted);font-size:15px;line-height:1.95}
-.cta-foot{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
-.cta-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(19,127,236,.3);background:rgba(19,127,236,.08);color:var(--brand-light);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
-.cta-pill svg{width:15px;height:15px}
-.cta-ver{font-family:var(--mono);font-size:11px;color:var(--faint);direction:ltr}
-
-/* ---------- footer ---------- */
-.site-footer{border-top:1px solid var(--line);padding-block:28px}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-brand{display:flex;align-items:center;gap:11px}
-.footer-brand img{width:26px;height:26px;opacity:.9}
-.footer-brand div{display:flex;flex-direction:column;line-height:1.4}
-.footer-brand b{direction:ltr;font-size:14px;font-weight:700;letter-spacing:-.1px}
-.footer-brand small{font-size:11.5px;color:var(--faint)}
-.footer-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
-.footer-meta i{width:3px;height:3px;border-radius:50%;background:#334155;display:inline-block}
-.footer-meta .mono{font-family:var(--mono);direction:ltr;font-size:10.5px}
-
-/* ---------- reveal ---------- */
-@media (prefers-reduced-motion:no-preference){
-  .js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
-  .js [data-reveal].in{opacity:1;transform:none}
-}
-
-/* ---------- responsive ---------- */
-@media (max-width:1020px){
-  .hero-grid{grid-template-columns:1fr;gap:58px;padding-block:58px 88px}
-  .hero-copy{max-width:640px}
-  .hero-visual{max-width:660px;width:100%;margin-inline:auto}
-  .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cap-wide .cap-body{display:block}
-  .cap-wide p{margin-top:6px}
-  .cap-tags{margin-inline-start:0;margin-top:12px}
-  .split{grid-template-columns:1fr;gap:30px}
-}
-@media (max-width:900px){
-  .nav{display:none}
-  .header-actions{margin-inline-start:auto}
-  .section{padding-block:76px}
-}
-@media (max-width:760px){
-  .shell{padding-inline:20px}
-  .header-inner{height:64px;gap:12px}
-  .btn-sm{height:36px;padding-inline:12px}
-  .hero-grid{padding-block:46px 78px;gap:48px}
-  .hero .window img{aspect-ratio:1200/880}
-  .phone{width:104px;left:-8px;bottom:-18px;padding:4px;border-radius:18px}
-  .phone img{border-radius:15px}
-  .hero-note{margin-top:34px}
-  .cards-3{grid-template-columns:1fr}
-  .cards-3 .card{display:grid;grid-template-columns:42px 1fr;gap:0 16px;align-items:start}
-  .cards-3 .card-icon{grid-row:span 2;margin-bottom:0}
-  .cards-3 .idx{display:none}
-  .verdict{font-size:13.3px}
-  .shot.wide,.shot.half{grid-column:span 12}
-  .shot.phone-shot{grid-column:span 12}
-  .why-grid{grid-template-columns:1fr}
-  .why{padding:24px 22px}
-  .cta{padding:42px 24px}
-  .cta-wrap{padding-block:0 76px}
-  .data-note{line-height:1.6}
-  .footer-inner{flex-direction:column;align-items:flex-start;gap:14px}
-}
-@media (max-width:560px){
-  h1{font-size:clamp(36px,10.5vw,46px)}
-  .lead{font-size:15.3px}
-  .hero-actions{display:grid;grid-template-columns:1fr;gap:9px}
-  .hero-actions .btn{width:100%}
-  .caps{grid-template-columns:1fr}
-  .cap-wide{padding:22px}
-  .cap-wide .card-icon{margin-bottom:14px}
-  .cap-wide .cap-body{display:block}
-  .screens-grid{gap:12px}
-  figcaption{padding:13px 14px 15px}
-  .section{padding-block:66px}
-  .section-head{margin-bottom:28px}
-  .strip-inner{gap:6px 16px;padding-block:13px}
-  .strip span{font-size:11.5px}
-  .cta h2{font-size:25px}
-  .header-actions .btn{padding-inline:11px}
-  .cta-foot{flex-direction:column;gap:8px}
-  .footer-meta{gap:8px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ovanza App — ملف عرض إلى الإدارة</title>
+  <meta name="description" content="عرض Ovanza App لإدارة الشركة: 22 وحدة وظيفية و88 شاشة حقيقية على الهاتف والحاسوب، بنظام عربي متكامل لإدارة المصنع.">
+  <meta name="theme-color" content="#08131C">
+  <link rel="canonical" href="https://saqr-sayed.github.io/ovanza-app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ovanza App">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="Ovanza App — ملف العرض إلى الإدارة">
+  <meta property="og:description" content="عرض Ovanza App لإدارة الشركة: 22 وحدة وظيفية و88 شاشة حقيقية على الهاتف والحاسوب.">
+  <meta property="og:url" content="https://saqr-sayed.github.io/ovanza-app/">
+  <meta property="og:image" content="https://saqr-sayed.github.io/ovanza-app/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ovanza App — ملف العرض إلى الإدارة">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://saqr-sayed.github.io/ovanza-app/assets/og.png">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
-<header class="site-header" id="siteHeader">
-  <div class="shell header-inner">
-    <a class="brand" href="#top" aria-label="Ovanza App — الرئيسية">
-      <img src="assets/mark.png" width="31" height="31" alt="">
-      <span class="brand-name">Ovanza <span>App</span></span>
-    </a>
-    <nav class="nav" aria-label="أقسام الصفحة">
-      <a href="#problem">المشكلة</a>
-      <a href="#how">الحل</a>
-      <a href="#screens">الشاشات</a>
-      <a href="#why">لماذا Ovanza App</a>
-    </nav>
-    <div class="header-actions">
-      <a class="btn btn-primary btn-sm" href="#screens">
-        <span>شاهد التطبيق</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+  <header class="site-header" id="siteHeader">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Ovanza App — بداية الملف">
+        <span class="brand-mark"><img src="assets/mark.png" alt="" width="25" height="25"></span>
+        <span class="brand-name"><b>Ovanza App</b><span>ملف العرض</span></span>
       </a>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-  <section class="hero" id="top">
-    <div class="shell hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot-live"></span> نظام إدارة التصنيع <span class="tag">v1.0.2</span></p>
-        <h1>كل المصنع<br>في <span class="hl">شاشة واحدة</span>.</h1>
-        <p class="lead">الإنتاج، والمخزون، والجودة، والموارد البشرية، والموافقات — في نظام واحد. عربي بالكامل، ويعمل على الهاتف المحمول والحاسوب بالحساب نفسه.</p>
-        <ul class="chips">
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg> عربي من اليمين إلى اليسار</li>
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 20h6M9 14v6"/><rect x="17" y="9" width="5" height="11" rx="1.6"/></svg> هاتف محمول وحاسوب</li>
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg> صلاحيات لكل دور</li>
-          <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.3M15 10.2a10 10 0 0 1 4 2.3"/><path d="M12 20h.01"/></svg> العمل دون اتصال</li>
-        </ul>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#screens">
-            شاهد الشاشات
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#how">كيف يعمل؟</a>
-        </div>
-        <p class="micro">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5.5h4"/></svg>
-          الحساب نفسه والبيانات نفسها — من المكتب أو بجانب خط الإنتاج.
-        </p>
+      <nav class="header-nav" aria-label="أقسام الملف">
+        <a href="#letter" data-nav="letter">الرسالة</a>
+        <a href="#summary" data-nav="summary">الملخص</a>
+        <a href="#overview" data-nav="units">الوحدات</a>
+        <a href="#gallery" data-nav="gallery">المعرض</a>
+        <a href="#proposal" data-nav="proposal">المقترح</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-index-btn theme-toggle" type="button" id="themeToggle" aria-pressed="false" aria-label="التبديل إلى عرض اللقطات بالوضع الفاتح" title="عرض لقطات الوضع الفاتح أو الداكن">
+          <span class="theme-icon theme-icon--sun" aria-hidden="true"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></span><span class="theme-icon theme-icon--moon" aria-hidden="true"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z'/></svg></span><span id="themeToggleLabel">الوضع الفاتح</span>
+        </button>
+        <button class="header-index-btn" type="button" id="openIndex" aria-haspopup="dialog" aria-controls="indexDialog">
+          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 6h16M4 12h16M4 18h11'/></svg><span>الفهرس</span>
+        </button>
       </div>
+    </div>
+    <div class="header-progress" aria-hidden="true"><i id="progressBar"></i></div>
+  </header>
 
-      <div class="hero-visual">
-        <div class="window">
-          <div class="window-bar" aria-hidden="true">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="window-title"><img src="assets/mark.png" alt="" width="12" height="12">Ovanza App</span>
+  <main id="main">
+    <!-- ===================== COVER ===================== -->
+    <section class="cover" id="top" aria-labelledby="cover-title">
+      <div class="shell cover-inner">
+        <div class="cover-grid">
+          <div class="cover-copy">
+            <p class="cover-eyebrow">عرض تقديمي من مطوّر التطبيق إلى إدارة الشركة</p>
+            <h1 id="cover-title">المصنع كما ينبغي <span class="hl">أن يُدار.</span></h1>
+            <p class="cover-lead">ملف شامل يعرض كيف يجمع Ovanza App الإنتاج والمخزون والجودة والموارد البشرية والموافقات والتقارير في نظام واحد — يعمل على الهاتف والحاسوب، بمزايا مصممة لمصنع مصري.</p>
+            <div class="cover-actions">
+              <a class="btn btn--primary" href="#letter">ابدأ العرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></a>
+              <a class="btn btn--ghost-light" href="#gallery">استعرض معرض الشاشات <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/></svg></a>
+            </div>
+            <ul class="cover-proof" aria-label="أرقام الملف">
+              <li><b>22</b> وحدة وظيفية</li>
+              <li><b>88</b> شاشة حقيقية</li>
+              <li>الهاتف والحاسوب</li>
+            </ul>
           </div>
-          <img src="assets/screen-executive.png" width="1200" height="1000" alt="لوحة القيادة التنفيذية في Ovanza App: مؤشرات المخزون والحضور والجودة والإنتاج، وكفاءة المعدات، وتنبيهات الصيانة ونقص الخامات." fetchpriority="high" decoding="async">
-        </div>
-        <div class="phone">
-          <img src="assets/screen-phone-home.png" width="390" height="1000" alt="الشاشة الرئيسية للموظف على الهاتف المحمول: الحضور، والرصيد، والطلبات، والرواتب." decoding="async">
-        </div>
-        <p class="hero-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
-          من شاشات التطبيق — بيانات تجريبية للعرض.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <div class="strip" aria-label="وحدات النظام">
-    <div class="shell strip-inner">
-      <span>الإنتاج والورديات</span>
-      <span>المخزون والمشتريات</span>
-      <span>الجودة والصيانة</span>
-      <span>الموارد البشرية والرواتب</span>
-      <span>الموافقات</span>
-      <span>التقارير</span>
-      <span>المجتمع والتواصل</span>
-    </div>
-  </div>
-
-  <section class="section" id="problem">
-    <div class="shell">
-      <div class="section-head" data-reveal>
-        <p class="kicker"><b>01</b> المشكلة</p>
-        <h2>المشكلة ليست أن المصنع يعمل…<br>بل إن البيانات متفرقة.</h2>
-        <p class="section-lead">لكل قسم ملفه الخاص، ولكل إدارة نسختها. وعندما يسأل أحد: «ما آخر رقم؟»، تبدأ رحلة البحث في الجداول الإلكترونية والأوراق ومجموعات المحادثة.</p>
-      </div>
-
-      <div class="cards-3">
-        <article class="card" data-reveal>
-          <span class="idx">01</span>
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
-          <h3>جداول إلكترونية وورق وواتساب</h3>
-          <p>أرقام الإنتاج والمخزون متناثرة بين ملفات ومجموعات محادثة، ولكل شخص نسخة مختلفة من الحقيقة.</p>
-        </article>
-        <article class="card" data-reveal style="--d:.06s">
-          <span class="idx">02</span>
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 9h6M9 13h6M9 17h4"/></svg></span>
-          <h3>متابعة شفهية</h3>
-          <p>من استلم الخامة؟ وهل اعتُمد الطلب حتى الآن؟ الحالة تُعرَف بالسؤال بدلًا من أن تكون ظاهرة أمامك.</p>
-        </article>
-        <article class="card" data-reveal style="--d:.12s">
-          <span class="idx">03</span>
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <h3>قرارات بعد فوات الأوان</h3>
-          <p>لا يظهر نقص المخزون أو مشكلة الجودة إلا في تقرير آخر الشهر — بعد أن يكون الأثر قد وقع بالفعل.</p>
-        </article>
-      </div>
-
-      <div class="verdict" data-reveal>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5v8l-7 5-7-5V8Z"/></svg>
-        <span><b>النتيجة:</b> وقت يُهدر في السؤال، وقرارات مبنية على أقدم رقم. Ovanza App يجمع كل شيء في مصدر واحد.</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="how" style="padding-top:0">
-    <div class="shell">
-      <div class="section-head" data-reveal>
-        <p class="kicker"><b>02</b> الحل</p>
-        <h2>من استلام الخامات حتى صرف الرواتب<br>— نظام واحد.</h2>
-        <p class="section-lead">كل وحدة تحل جزءًا، والوحدات تتكامل فيما بينها: طلب الشراء يؤثر في المخزون، والاعتماد يصل إلى صاحبه، والتقرير يتحدّث دون الحاجة إلى تجميع الملفات.</p>
-      </div>
-
-      <div class="caps">
-        <article class="cap" data-reveal>
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V10l5 3v-3l5 3V6h6v15"/><path d="M16 10h1M16 14h1M7 16h1"/></svg></span>
-          <h3>الإنتاج والورديات</h3>
-          <p>خطوط إنتاج وورديات، وتسجيل الإنتاج والهالك، وصرف الخامات من الشاشة نفسها — دون دفاتر جانبية.</p>
-        </article>
-        <article class="cap" data-reveal style="--d:.05s">
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
-          <h3>المخزون والمشتريات</h3>
-          <p>أرصدة ودفعات وتواريخ صلاحية، وحد أدنى وتنبيهات، وأوامر شراء باعتماد — قبل نفاد الخامة.</p>
-        </article>
-        <article class="cap" data-reveal style="--d:.1s">
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <h3>الجودة والصيانة</h3>
-          <p>فحوصات وسجلات جودة، وبلاغات أعطال، وصيانة وقائية في مواعيدها — قبل توقف الخط.</p>
-        </article>
-        <article class="cap" data-reveal style="--d:.15s">
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3.2"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 5.2a3.2 3.2 0 0 1 0 5.6"/></svg></span>
-          <h3>الموارد البشرية والرواتب</h3>
-          <p>حضور وإجازات وأذونات وسلف، ورواتب محسوبة على بيانات الشهر — لا على ملف خارجي.</p>
-        </article>
-        <article class="cap" data-reveal style="--d:.2s">
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
-          <h3>الموافقات</h3>
-          <p>الإجازة والسلفة والشراء والصيانة في مركز واحد؛ اعتماد أو رفض بسبب واضح، وكل خطوة مسجّلة.</p>
-        </article>
-        <article class="cap" data-reveal style="--d:.25s">
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-          <h3>التقارير</h3>
-          <p>أرقام الإنتاج والتكلفة والجودة في تقارير جاهزة — بدلًا من تجميعها في آخر الشهر.</p>
-        </article>
-        <article class="cap cap-wide" data-reveal>
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.6A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>
-          <div class="cap-body">
-            <h3>المجتمع والتواصل</h3>
-            <p>إعلانات الشركة، ومحادثات الفرق، وتنبيهات التشغيل — التواصل داخل النظام، لا في مجموعات متفرقة.</p>
-            <ul class="cap-tags"><li>إعلانات</li><li>محادثات الفرق</li><li>تنبيهات</li></ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="screens" style="padding-top:0">
-    <div class="shell">
-      <div class="section-head" data-reveal>
-        <p class="kicker"><b>03</b> من داخل التطبيق</p>
-        <h2>شاشات حقيقية<br>من التطبيق.</h2>
-        <p class="section-lead">الواجهة نفسها التي تعمل عليها — عربية، من اليمين إلى اليسار، وبالجنيه المصري. الصور ببيانات تجريبية للعرض.</p>
-      </div>
-
-      <div class="shots">
-        <figure class="shot wide" data-reveal>
-          <img src="assets/screen-executive.png" width="1200" height="1000" alt="لوحة القيادة التنفيذية: قيمة المخزون، نسبة الحضور، معدل الجودة، الإنتاج الفعلي، وكفاءة المعدات." loading="lazy" decoding="async">
-          <figcaption>
-            <h3>لوحة القيادة التنفيذية</h3>
-            <p>الإنتاج والجودة والحضور وقيمة المخزون في نظرة واحدة — مع تنبيهات الصيانة ونقص الخامات.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="shot phone-shot" data-reveal style="--d:.06s">
-          <div class="phone-stage">
-            <div class="phone big">
-              <img src="assets/screen-phone-home.png" width="390" height="1000" alt="شاشة الموظف على الهاتف المحمول: الحضور، ورصيد الإجازات، والطلبات، وآخر راتب." loading="lazy" decoding="async">
+          <div class="cover-stage" aria-label="لقطة من لوحة القيادة التنفيذية وشاشة الهاتف">
+            <div class="float-card float-card--kpi" aria-hidden="true">
+              <span class="fc-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 14l4-4'/><path d='M3.5 17a9.5 9.5 0 1 1 17 0'/></svg></span>
+              <span><b>كفاءة المعدات 87.0%</b><small>من لوحة القيادة التنفيذية</small></span>
+            </div>
+            <div class="cover-window">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-title"><img src="assets/mark.png" alt="" width="14" height="14">Ovanza App</span>
+              </div>
+              <img src="assets/shots/exec-desktop.webp" data-shot-id="exec" data-shot-mode="desktop" width="1280" height="800" alt="لوحة القيادة التنفيذية في Ovanza App: قيمة المخزون، نسبة الحضور، معدل الجودة، الإنتاج الفعلي، كفاءة المعدات، والتنبيهات الحرجة." fetchpriority="high">
+            </div>
+            <div class="cover-phone">
+              <img src="assets/shots/employee-home-phone.webp" data-shot-id="employee-home" data-shot-mode="phone" width="390" height="1000" alt="الرئيسية الذكية للموظف على الهاتف: الحضور، رصيد الإجازات، الطلبات، وآخر راتب.">
+            </div>
+            <div class="float-card float-card--alert" aria-hidden="true">
+              <span class="fc-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <span><b>دفعتان تنتهيان قريبًا</b><small>تنبيه صلاحية قبل النفاد</small></span>
             </div>
           </div>
-          <figcaption>
-            <h3>شاشة الموظف</h3>
-            <p>حضوره وطلباته وراتبه ومهامه اليومية… كلها من الهاتف المحمول.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="shot half" data-reveal>
-          <img src="assets/screen-inventory.png" width="1200" height="1000" alt="شاشة المخزون: أرصدة الأصناف، الدفعات، وتنبيه بانتهاء الصلاحية." loading="lazy" decoding="async">
-          <figcaption>
-            <h3>المخزون</h3>
-            <p>أرصدة ودفعات وتنبيه صلاحية قبل انتهاء الخامة — مع حد أدنى لكل صنف.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="shot half" data-reveal style="--d:.06s">
-          <img src="assets/screen-production.png" width="1200" height="1000" alt="شاشة الإنتاج: حالة خطوط الإنتاج والورديات وإجراءات سريعة للمشرف." loading="lazy" decoding="async">
-          <figcaption>
-            <h3>الإنتاج</h3>
-            <p>حالة كل خط ووردية في اللحظة، مع إجراءات سريعة للمشرف: تسجيل الهالك، وصرف الخامات، وبلاغ عطل.</p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="split">
-        <div data-reveal>
-          <p class="kicker"><b>04</b> الموافقات</p>
-          <h3>الموافقة لا تحتاج إلى الدوران على المجموعات.</h3>
-          <p>كل طلب يصل إلى صاحب القرار في مركز واحد: إجازة، أو سلفة، أو شراء، أو صيانة. يُعتمد أو يُرفض بسبب واضح — وكل خطوة مسجّلة.</p>
-          <ul class="checklist">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> الطلب يظهر لصاحب الصلاحية فقط</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> اعتماد أو رفض مع سبب موثّق</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> سجل كامل للطلبات والقرارات</li>
-          </ul>
         </div>
-        <div class="window" data-reveal style="--d:.08s">
-          <div class="window-bar" aria-hidden="true">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="window-title"><img src="assets/mark.png" alt="" width="12" height="12">Ovanza App</span>
+        <div class="cover-meta">
+          <div><span>مُعدّ لـ</span><b>إدارة الشركة</b></div>
+          <div><span>مُعدّ بواسطة</span><b>مطوّر Ovanza App</b></div>
+          <div><span>الإصدار</span><b>1.0.2 · 2026</b></div>
+          <div><span>طبيعة الملف</span><b>منشور للمراجعة</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LETTER ===================== -->
+    <section class="section letter-section" id="letter" data-section data-nav="letter" aria-labelledby="letter-title">
+      <div class="shell letter-grid">
+        <div class="letter-intro reveal">
+          <p class="kicker">تمهيد</p>
+          <h2 class="display" id="letter-title">كل مصنع يملك أرقامًا.<br>الفارق أن تراها قبل نهاية الشهر.</h2>
+          <p class="lead">هذا الملف ليس قائمة مزايا؛ بل رحلة قرار: من المشكلة اليومية في المصنع، إلى الشاشة التي تحلها، إلى الأثر الذي يصل إلى مكتبك.</p>
+          <p class="aside-note">اقرأ الملف كما تقرأ مذكرة إدارية: ابدأ بالملخص، ثم توقّف عند الوحدة التي تخصّك، ثم انتقل إلى المعرض والمقترح.</p>
+        </div>
+        <article class="memo reveal" style="--d:.08s" aria-label="مذكرة من مطوّر Ovanza App إلى مدير الشركة">
+          <div class="memo-head">
+            <div class="memo-field"><span>إلى</span><b>مدير الشركة</b></div>
+            <div class="memo-field"><span>من</span><b>مطوّر Ovanza App</b></div>
+            <div class="memo-field"><span>الموضوع</span><b>مقترح تشغيل نظام Ovanza App</b></div>
+            <div class="memo-field"><span>النسخة</span><b>1.0.2 — مراجعة عامة</b></div>
           </div>
-          <img src="assets/screen-approvals.png" width="1200" height="1000" alt="مركز الموافقات: طلبات إجازة وسلفة وشراء وصيانة بانتظار القرار." loading="lazy" decoding="async">
+          <p class="memo-salut">تحية طيبة وبعد،</p>
+          <p>أعمل على تطوير <strong>Ovanza App</strong>، وهو نظام عربي لإدارة عمليات التصنيع صُمّم خصيصًا لطبيعة المصانع المصرية. لا يبدأ النظام من فكرة «برنامج إضافي»، بل من مشكلة نعرفها جميعًا: البيانات الصحيحة موجودة دائمًا، لكنها موزعة بين ملفات وجروبات ودفاتر، فتصل متأخرة، ويصل القرار بعدها.</p>
+          <p>الفكرة التي بُنيت عليها Ovanza App بسيطة: أن يكون تسجيل العمل اليومي جزءًا من العمل نفسه. المشرف يسجّل الإنتاج والهالك وصرف الخامات من هاتفه بجانب الخط، والموظف يقدّم طلبه ويتابعه من الشاشة نفسها، وأنت ترى الصورة كاملة من الحاسوب — بالحساب نفسه والصلاحيات نفسها.</p>
+          <p>في الصفحات التالية سأعرض عليك كل وحدة في النظام: المشكلة التي تعالجها، والمزايا التي تقدّمها، والأثر الإداري المتوقع منها، مع شاشات حقيقية من التطبيق على الهاتف والحاسوب. ثم أختم بمقترح عملي: تجربة محدودة على خط إنتاج واحد، تُقاس نتائجها بالأرقام قبل أي تعميم.</p>
+          <p>أطلب منك في نهاية العرض قرارًا واحدًا: الموافقة على بدء التجربة التشغيلية لمدة ثلاثين يومًا. أما بقية التفاصيل فهي بين يديك لتقرأها على مهل.</p>
+          <p>وتفضلوا بقبول فائق الاحترام،</p>
+          <div class="memo-sign">
+            <div>
+              <b>مطوّر Ovanza App</b>
+              <small>Ovanza — نظام إدارة عمليات التصنيع</small>
+            </div>
+            <span class="sig-mark"><img src="assets/mark.png" alt="" width="31" height="31"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== SUMMARY ===================== -->
+    <section class="section summary-section" id="summary" data-section data-nav="summary" aria-labelledby="summary-title">
+      <div class="shell">
+        <div class="summary-top reveal">
+          <div>
+            <p class="kicker">الملخص التنفيذي</p>
+            <h2 class="display" id="summary-title">الفكرة في أربع نقاط… ونتيجة واحدة.</h2>
+          </div>
+          <p class="lead">المشكلة في المصانع ليست نقص البيانات، بل تأخرها وتفرّقها. Ovanza App ليس لوحة أخرى لعرض الأرقام؛ بل نظام يجعل كل حركة تُسجَّل في مكانها الصحيح، فتصل الخلاصة إلى الإدارة أولًا بأول.</p>
+        </div>
+
+        <div class="metrics reveal" aria-label="أرقام النظام">
+          <div class="metric"><b>22</b><span>وحدة وظيفية مترابطة تغطي دورة المصنع</span></div>
+          <div class="metric"><b>88</b><span>شاشة حقيقية من التطبيق داخل هذا الملف</span></div>
+          <div class="metric"><b>30<span class="unit">+</span></b><span>دورًا وظيفيًا وصلاحيات محددة لكل دور</span></div>
+          <div class="metric"><b>2</b><span>سطحان: الهاتف المحمول والحاسوب</span></div>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar reveal"><span class="p-num">01</span><span class="p-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z'/><circle cx='12' cy='12' r='3'/></svg></span><h3>رؤية لحظية بدل تقارير مؤجلة</h3><p>الإنتاج والمخزون والجودة والتنبيهات أمامك الآن، لا في ملخص يُجمع بعد نهاية الشهر.</p></article><article class="pillar reveal" style="--d:0.05s"><span class="p-num">02</span><span class="p-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='3' width='18' height='18' rx='3'/><path d='m8 12 2.5 2.5L16 9'/></svg></span><h3>قرار موثّق بدل متابعة شفهية</h3><p>كل اعتماد أو رفض يمر بصاحبه، بسبب مسجّل، وبأثر مباشر في الطلب المرتبط به.</p></article><article class="pillar reveal" style="--d:0.10s"><span class="p-num">03</span><span class="p-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m12 3 9 5-9 5-9-5 9-5Z'/><path d='m3 12 9 5 9-5M3 16l9 5 9-5'/></svg></span><h3>بيانات واحدة بدل نسخ متفرقة</h3><p>الخامة التي تُصرف من المخزن يظهر أثرها في الدفعة والتكلفة والتقرير، بلا ملفات وسيطة.</p></article><article class="pillar reveal" style="--d:0.15s"><span class="p-num">04</span><span class="p-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8'/><path d='M3 21v-5h5M21 3v5h-5'/></svg></span><h3>عمل مستمر رغم انقطاع الشبكة</h3><p>تسجيل يومي من الهاتف بجانب الخط ومن الحاسوب في المكتب، مع مزامنة عند عودة الاتصال.</p></article>
+        </div>
+
+        <div class="compare-panel reveal">
+          <p class="kicker">قبل / بعد</p>
+          <h3>نفس المصنع… بطريقة عمل مختلفة</h3>
+          <div class="compare-grid">
+            <div class="compare-col compare-col--before">
+              <h4>قبل Ovanza App</h4>
+              <ul>
+                <li><span class="ci">×</span><span>الإنتاج يُجمع من دفاتر وملفات في نهاية الوردية أو الشهر.</span></li><li><span class="ci">×</span><span>الطلبات والاعتمادات تُتابع بالمكالمات ورسائل الواتساب.</span></li><li><span class="ci">×</span><span>نقص الخامات يظهر عند توقف الخط، لا قبلها.</span></li><li><span class="ci">×</span><span>الرواتب تحتاج تجميع الحضور والإجازات من عدة أماكن.</span></li><li><span class="ci">×</span><span>التقارير تُبنى يدويًا، فتصل بعد أن يتخذ القرار.</span></li>
+              </ul>
+            </div>
+            <div class="compare-col compare-col--after">
+              <h4>مع Ovanza App</h4>
+              <ul>
+                <li><span class="ci">✓</span><span>الإنتاج والهالك يُسجَّلان لحظة وقوعهما، من الهاتف أو الحاسوب.</span></li><li><span class="ci">✓</span><span>كل طلب يمر بمساره المحدد، وسجل القرارات محفوظ.</span></li><li><span class="ci">✓</span><span>تنبيهات المخزون والصلاحية والصيانة تصل قبل أن تتحول إلى توقف.</span></li><li><span class="ci">✓</span><span>الرواتب والتقارير تُحسب من بيانات الشهر نفسها.</span></li><li><span class="ci">✓</span><span>لوحة القيادة والإشعارات تضع الخلاصة أمام الإدارة أولًا بأول.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="toc-head">
+            <h3>خريطة العرض: عشر وحدات وظيفية</h3>
+            <span>اضغط على أي وحدة للانتقال إليها</span>
+          </div>
+          <div class="toc-grid">
+            
+            <a class="toc-card" href="#ch-production">
+              <span class="t-num"><span>01</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>الإنتاج والتصنيع</b>
+              <small>15 شاشة</small>
+            </a>
+
+            <a class="toc-card" href="#ch-inventory">
+              <span class="t-num"><span>02</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>المخزون والمشتريات والمستودعات</b>
+              <small>7 شاشة</small>
+            </a>
+
+            <a class="toc-card" href="#ch-quality">
+              <span class="t-num"><span>03</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>الجودة والصيانة</b>
+              <small>7 شاشة</small>
+            </a>
+
+            <a class="toc-card" href="#ch-hr">
+              <span class="t-num"><span>04</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>الموارد البشرية والرواتب</b>
+              <small>12 شاشة</small>
+            </a>
+
+            <a class="toc-card" href="#ch-approvals">
+              <span class="t-num"><span>05</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>الموافقات وسير القرار</b>
+              <small>4 شاشة</small>
+            </a>
+
+            <a class="toc-card" href="#ch-community">
+              <span class="t-num"><span>06</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>المجتمع والتواصل والإشعارات</b>
+              <small>13 شاشة</small>
+            </a>
+
+            <a class="toc-card" href="#ch-sales">
+              <span class="t-num"><span>07</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>المبيعات والعملاء</b>
+              <small>5 شاشة</small>
+            </a>
+
+            <a class="toc-card" href="#ch-reports">
+              <span class="t-num"><span>08</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>التكاليف والتقارير</b>
+              <small>4 شاشة</small>
+            </a>
+
+            <a class="toc-card" href="#ch-admin">
+              <span class="t-num"><span>09</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>الإدارة والبيانات الأساسية</b>
+              <small>9 شاشة</small>
+            </a>
+
+            <a class="toc-card" href="#ch-governance">
+              <span class="t-num"><span>10</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></span>
+              <b>الحوكمة والرقابة والاستمرارية</b>
+              <small>8 شاشة</small>
+            </a>
+          </div>
         </div>
       </div>
-      <p class="data-note" data-reveal>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-        الشاشات من الإصدار 1.0.2 — الأسماء والأرقام تجريبية للعرض.
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="why" style="padding-top:0">
-    <div class="shell">
-      <div class="section-head" data-reveal>
-        <p class="kicker"><b>05</b> لماذا Ovanza App</p>
-        <h2>مصمم لمصنع مصري…<br>وليس مترجمًا لمصنع آخر.</h2>
-        <p class="section-lead">ليس مجرد واجهة عربية. طريقة العمل نفسها مبنية على ما يحدث في مصنع حقيقي: وورديات، وأذونات، واعتمادات، وانقطاع للإنترنت.</p>
+    <!-- ===================== OVERVIEW ===================== -->
+    <section class="section overview-section" id="overview" data-section data-nav="units" aria-labelledby="overview-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="kicker">نظرة القيادة</p>
+          <h2 class="display" id="overview-title">أول ما يراه المدير…<br>وأول ما يلمسه الموظف.</h2>
+          <p class="lead">من لوحة القيادة التنفيذية إلى شاشة الهاتف التي تُفتح بلمسة: تجربة واحدة تتغيّر بتغيّر الدور، وتحافظ على البيانات نفسها والصلاحيات نفسها.</p>
+        </div>
+        
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="exec,employee-home,phone-shell,phone-services" data-chapter="overview"></div>
+            <div class="deck-footer">
+              <span>أربع واجهات تختصر تجربة Ovanza App: القيادة من الحاسوب، والموظف من الهاتف.</span>
+              <button type="button" class="text-link" data-goto-gallery="overview">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        <div class="foundations">
+            <article class="foundation reveal">
+              <span class="fo-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z'/><circle cx='12' cy='12' r='3'/></svg></span>
+              <h3>عربي من الأساس</h3>
+              <p>واجهة من اليمين إلى اليسار، وأسماء أشهر عربية، ومبالغ بالجنيه المصري (ج.م) — بلا ترجمة لاحقة ولا مصطلحات غريبة.</p>
+            </article>
+            <article class="foundation reveal" style="--d:0.05s">
+              <span class="fo-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='12' rx='2'/><path d='M8 20h8M12 16v4'/></svg></span>
+              <h3>حساب واحد… سطحان</h3>
+              <p>الدور نفسه يفتح الشاشات نفسها على الهاتف والحاسوب؛ يتغيّر الشكل والمقاس، ولا تتغيّر الصلاحيات.</p>
+            </article>
+            <article class="foundation reveal" style="--d:0.10s">
+              <span class="fo-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z'/><path d='m9 12 2 2 4-4'/></svg></span>
+              <h3>الصلاحية قبل الشاشة</h3>
+              <p>أكثر من ثلاثين دورًا وظيفيًا، وصلاحيات على مستوى الشاشة والإجراء، وحماية على مستوى قاعدة البيانات.</p>
+            </article>
+            <article class="foundation reveal" style="--d:0.15s">
+              <span class="fo-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 2l20 20'/><path d='M8.5 16.5a5 5 0 0 1 7 0'/><path d='M5 12.5a10 10 0 0 1 4-2.3M15 10.2a10 10 0 0 1 4 2.3'/><path d='M12 20h.01'/></svg></span>
+              <h3>مصمم للانقطاع</h3>
+              <p>التطبيق يفتح ويعمل دون اتصال، ويزامن ما سُجّل عند عودة الشبكة — دون أن يتوقف العمل.</p>
+            </article>
+            <article class="foundation reveal" style="--d:0.20s">
+              <span class="fo-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m12 3 9 5-9 5-9-5 9-5Z'/><path d='m3 12 9 5 9-5M3 16l9 5 9-5'/></svg></span>
+              <h3>بيانات مترابطة</h3>
+              <p>الإنتاج يخصم الخامات، والفحص يحدد مصير الدفعة، والتكلفة تُبنى من المواد والوقت — من مصدر واحد.</p>
+            </article>
+          </div>
       </div>
+    </section>
 
-      <div class="why-grid">
-        <article class="why" data-reveal>
-          <span class="num">01</span>
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 5v6M16 12v7"/></svg></span>
-          <h3>عربي من الشاشة الأولى</h3>
-          <p>واجهة من اليمين إلى اليسار، وأسماء شهور عربية، و<b>الجنيه المصري</b> في كل رقم. التدريب يستغرق دقائق، لا أيامًا.</p>
-        </article>
-        <article class="why" data-reveal style="--d:.05s">
-          <span class="num">02</span>
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 20h6M9 14v6"/><rect x="17" y="9" width="5" height="11" rx="1.6"/></svg></span>
-          <h3>نفس الحساب على الهاتف المحمول والحاسوب</h3>
-          <p>المدير يتابع من المكتب، والمشرف يسجّل بجانب خط الإنتاج. <b>نفس البيانات والصلاحيات</b> على الشاشتين.</p>
-        </article>
-        <article class="why" data-reveal style="--d:.1s">
-          <span class="num">03</span>
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg></span>
-          <h3>كل دور يرى ما يخصه</h3>
-          <p>صلاحيات على مستوى الشاشة والإجراء، والقرارات مرتبطة بصاحبها. <b>لا وصول خفي</b> للبيانات.</p>
-        </article>
-        <article class="why" data-reveal style="--d:.15s">
-          <span class="num">04</span>
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.3M15 10.2a10 10 0 0 1 4 2.3"/><path d="M12 20h.01"/></svg></span>
-          <h3>يعمل حتى عند انقطاع الاتصال</h3>
-          <p>البيانات الأساسية متاحة دون اتصال، وتتزامن فور عودة الاتصال — <b>دون توقف العمل</b>.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <div class="cta-wrap">
-    <div class="shell">
-      <section class="cta" id="contact" aria-labelledby="cta-title">
-        <p class="kicker">جاهز للتجربة</p>
-        <h2 id="cta-title">هل تريد تجربته على <span class="nowrap">بيانات مصنعك؟</span></h2>
-        <p>رد على رسالة واتساب التي وصلتك، وسأجهّز لك حسابًا تجريبيًا، وأرافقك في أول دورة كاملة: طلب، اعتماد، تنفيذ، تقرير.</p>
-        <div class="cta-foot">
-          <span class="cta-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.6A8.5 8.5 0 1 1 21 12Z"/></svg>
-            Ovanza App
-          </span>
-          <span class="cta-ver">v1.0.2</span>
+    <!-- ===================== CHAPTERS ===================== -->
+    
+      <section class="chapter" id="ch-production" data-section data-nav="units" aria-labelledby="title-production">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">01</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة الأولى</p>
+              <h2 id="title-production">الإنتاج والتصنيع</h2>
+              <p class="chapter-lead">من بداية الوردية إلى آخر دفعة: من يعمل، وعلى أي خط، وبأي كمية، وأين توقف العمل ولماذا.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>المشرف يسجّل الإنتاج على الورق أو يؤجّله إلى نهاية الوردية، والمدير ينتظر تجميع الأرقام ليعرف هل الخط يعمل أم لا. وحين يتأخر تسجيل الهالك أو صرف الخامات، يفقد القرار سياقه.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>ينقل Ovanza App تسجيل العمل إلى لحظة حدوثه: الوردية تبدأ وتنتهي بمؤقتها، والكميات تُسجَّل من الهاتف بجانب الخط، والمدير يرى حالة كل خط وأمر إنتاج في الوقت نفسه.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="3">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 14l4-4'/><path d='M3.5 17a9.5 9.5 0 1 1 17 0'/></svg></span><span class="f-index">01</span></div>
+              <h3>لوحة إنتاج لحظية</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>حالة الخطوط والأوامر لا تُعرف إلا بالسؤال أو بعد تجميع الأرقام.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>شاشة واحدة تعرض الخطوط العاملة والمتوقفة وفي الصيانة، وأوامر الإنتاج والمعدات، مع إجراءات سريعة للمشرف.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> قرار فوري على صورة حقيقية، لا على ملخص متأخر.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg></span><span class="f-index">02</span></div>
+              <h3>الورديات والاستراحات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>بداية الوردية ونهايتها وتوقيتاتها تقديرية وغير موثقة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>بدء الوردية وتشغيل الخط وإيقافه واستئنافه بمؤقت، مع حضور الوردية وتسجيل الاستراحات واعتمادها.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> زمن التشغيل الحقيقي يصبح أساس الإنتاجية والمحاسبة.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4V3h6v1M9 9h6M9 13h6M9 17h4'/></svg></span><span class="f-index">03</span></div>
+              <h3>تسجيل الإنتاج والهالك</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الإنتاج والهالك أرقام متناثرة بين الدفاتر والملفات.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>إدخال كميات الإنتاج والهالك حسب الخط والوردية والدفعة، من الهاتف أو الحاسوب.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> انحراف الإنتاج يظهر في يومه، لا بعد أسبوع.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z'/><path d='M3 7.5 12 12l9-4.5M12 12v9'/></svg></span><span class="f-index">04</span></div>
+              <h3>صرف الخامات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الخامات تخرج من المخزن دون ربط واضح بالخط أو أمر الإنتاج.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>صرف الخامات من المخزون إلى خط الإنتاج أو أمر الإنتاج بكمية ودفعة موثقتين.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> استهلاك الخامة يُغلق حسابيًا لحظة الصرف.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.18s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span><span class="f-index">05</span></div>
+              <h3>بلاغات الأعطال</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>العطل يُبلَّغ شفهيًا فيضيع ويتكرر.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>بلاغ عطل من الهاتف بوصف وأولوية، يصل إلى المسؤول ويتحول إلى طلب صيانة.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> لكل توقف سجل ومسؤول وإجراء.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.22s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19'/><circle cx='10' cy='8' r='3.2'/><path d='M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 5.2a3.2 3.2 0 0 1 0 5.6'/></svg></span><span class="f-index">06</span></div>
+              <h3>العمال والمهام وأوامر التصنيع</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>توزيع العمال والمهام وأوامر التصنيع والدفعات غير مترابط.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>إسناد العمال إلى الورديات والآلات، وقائمة مهام لكل عامل، مع متابعة أوامر التصنيع والدفعات وتفاصيلها.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> كل فرد يعرف ما عليه، وكل دفعة تعرف موقعها وحالتها.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">أوامر الإنتاج وتفاصيلها</span><span class="extra-tag">إحصائيات الإنتاج</span><span class="extra-tag">دفعات التصنيع</span><span class="extra-tag">مهام العمال</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="production-dashboard,production-line-detail,production-orders,production-order-detail,shift-control,production-entry,production-stats,material-issue,waste-record,breakdown-report,worker-assignment,worker-tasks,manufacturing-dashboard,batch-list,batch-detail" data-chapter="production"></div>
+            <div class="deck-footer">
+              <span>خمس عشرة شاشة تغطي دورة الإنتاج والتصنيع كاملة.</span>
+              <button type="button" class="text-link" data-goto-gallery="production">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
         </div>
       </section>
-    </div>
-  </div>
-</main>
+      <section class="chapter" id="ch-inventory" data-section data-nav="units" aria-labelledby="title-inventory">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">02</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة الثانية</p>
+              <h2 id="title-inventory">المخزون والمشتريات والمستودعات</h2>
+              <p class="chapter-lead">الخامة التي تنتهي صلاحيتها، والصنف الذي ينزل تحت الحد الأدنى، والطلب الذي ينتظر اعتمادًا — كلها تُرى قبل أن تتحول إلى توقف.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>المخزون يُدار بالجرد الدوري، والحد الأدنى يُعرف بعد نفاد الصنف، والصلاحية تُكتشف عند الاستخدام. أما الشراء فيتحرك بين الطلبات والاعتمادات والموردين دون رابط يجمعها.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>يجعل Ovanza App المخزون حالة مستمرة: أرصدة ودفعات وصلاحيات، وربطًا مباشرًا مع أوامر الشراء والاستلام والتحويل بين المخازن، وقائمة مواد لكل منتج تحكم الصرف والتكلفة.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="3">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z'/><path d='M3 7.5 12 12l9-4.5M12 12v9'/></svg></span><span class="f-index">01</span></div>
+              <h3>رصيد المخزون والحد الأدنى</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>نقص الصنف يُكتشف عند الطلب أو بعد توقف الخط.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>شاشة مخزون تعرض الأرصدة والمواقع والحد الأدنى، مع تنبيه فوري للأصناف المنخفضة.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> شراء وإنتاج على أساس رصيد حقيقي، لا على تقدير.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg></span><span class="f-index">02</span></div>
+              <h3>الدفعات والصلاحية</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>دفعات منتهية أو قريبة الانتهاء تصل إلى الإنتاج.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>تتبّع كل دفعة بتاريخ صلاحيتها ومكانها، وتنبيه مسبق قبل انتهائها.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> تقليل الهالك والتزام أدق بمعايير الجودة.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m12 3 9 5-9 5-9-5 9-5Z'/><path d='m3 12 9 5 9-5M3 16l9 5 9-5'/></svg></span><span class="f-index">03</span></div>
+              <h3>شجرة المواد (BOM)</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>مكونات المنتج موزعة في جداول منفصلة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>قائمة مواد معتمدة لكل منتج تُستخدم في الصرف وحساب التكلفة.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> علاقة واضحة ومحكومة بين المنتج والخامة والكمية.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z'/><path d='M14 3v6h6M8 15l2.5 2.5L16 12'/></svg></span><span class="f-index">04</span></div>
+              <h3>دورة الشراء والاعتماد</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>طلبات الشراء تتحرك في محادثات وورق.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>طلب شراء، فاعتماد، فأمر شراء، فاستلام يرفع المخزون — بحالة واضحة لكل خطوة.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> لا التزام على الشركة دون اعتماد موثق.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.18s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='6' cy='19' r='2'/><circle cx='18' cy='5' r='2'/><path d='M8 19h6a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h6'/></svg></span><span class="f-index">05</span></div>
+              <h3>المستودعات والتحويلات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الكمية تنتقل بين المخازن دون سجل يلحقها.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>طلب تحويل بين المستودعات، ومتابعة حالته وتفاصيل الكمية المنقولة.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> كل كمية تعرف مكانها ومسارها.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.22s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 4h16v16H4z'/><path d='M4 13h5l1.5 3h3L15 13h5'/></svg></span><span class="f-index">06</span></div>
+              <h3>الخدمة الذاتية للمشتريات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الموظف يطلب مستلزماته بتذاكر ورقية.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>اختيار المنتج وطلبه ومتابعة اعتماده من الهاتف.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> طلبات أسرع وأقل ضياعًا.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">أوامر الشراء وتفاصيلها</span><span class="extra-tag">إذن الاستلام (GRN)</span><span class="extra-tag">حركات المخزون</span><span class="extra-tag">قائمة المستودعات</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="inventory-dashboard,inventory-lots,product-bom,my-purchases,purchase-orders,warehouse-transfer-detail,warehouse-transfer-form" data-chapter="inventory"></div>
+            <div class="deck-footer">
+              <span>سبع شاشات من المخزون حتى التحويل بين المستودعات.</span>
+              <button type="button" class="text-link" data-goto-gallery="inventory">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="ch-quality" data-section data-nav="units" aria-labelledby="title-quality">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">03</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة الثالثة</p>
+              <h2 id="title-quality">الجودة والصيانة</h2>
+              <p class="chapter-lead">إذا لم تُكتشف المشكلة عند أول فحص، فسيكتشفها العميل. وإذا لم تُجدول الصيانة، فسيقررها العطل في أسوأ وقت.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>الفحوصات تُسجَّل على ورق أو في ملفات، وتنتظر الإدارة تقرير الجودة طويلًا. والصيانة تعمل برد الفعل: يُصلح العطل ثم يعود، بدل أن يُمنع.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>يضع Ovanza App الجودة والصيانة في قلب التشغيل: فحوصات على ثلاث مراحل، واعتماد للإفراج عن الدفعة، وصيانة وقائية بمواعيدها، وتاريخ كامل لكل آلة.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="3">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='11' cy='11' r='7'/><path d='m20 20-4-4'/></svg></span><span class="f-index">01</span></div>
+              <h3>فحص الخامات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>خامة تدخل الإنتاج دون فحص موثق.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>تسجيل فحص الخامات الواردة ونتيجته قبل الاستخدام.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> منع المشكلة من المصدر أرخص من إصلاحها.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 14l4-4'/><path d='M3.5 17a9.5 9.5 0 1 1 17 0'/></svg></span><span class="f-index">02</span></div>
+              <h3>مراقبة العمليات والمنتج النهائي</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>العيب يظهر عند العميل بعد أن استُنفدت الخامة والوقت.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>فحوصات أثناء التشغيل، وفحص نهائي بمعايير محددة ونتيجة موثقة.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> اكتشاف مبكر وتقليل الرفض وإعادة العمل.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='3' width='18' height='18' rx='3'/><path d='m8 12 2.5 2.5L16 9'/></svg></span><span class="f-index">03</span></div>
+              <h3>الإفراج عن الدفعات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الدفعة تستمر دون قرار جودة واضح.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>ربط نتائج الفحوصات بالدفعة، مع قرار الإفراج أو الإيقاف.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> كل دفعة تحمل قرارًا مسؤولًا.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/></svg></span><span class="f-index">04</span></div>
+              <h3>لوحة الجودة ومؤشراتها</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الجودة رقم شهري بلا تفاصيل.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>لوحة تجمع الفحوصات والملاحظات والمؤشرات.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> معرفة أماكن تكرار الانحراف مبكرًا.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.18s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-2.1 2.4-3.2Z'/></svg></span><span class="f-index">05</span></div>
+              <h3>الصيانة الوقائية</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الصيانة تعمل برد الفعل بعد توقف الآلة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>طلبات الصيانة وجدولتها بمواعيد وقائية واضحة.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> توقف أقل وميزانية صيانة منظمة.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.22s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'/></svg></span><span class="f-index">06</span></div>
+              <h3>سجل الآلة</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>تاريخ الآلة مفقود عند الحاجة إلى قرار.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>سجل لكل آلة يضم الأعطال والإصلاحات والقطع.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> قرار الإصلاح أو الاستبدال على أساس تاريخ حقيقي.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">فحص الخامات</span><span class="extra-tag">مراقبة العمليات</span><span class="extra-tag">فحص المنتج النهائي</span><span class="extra-tag">جدولة الصيانة</span><span class="extra-tag">سجل الأعطال</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="quality-dashboard,material-inspection,process-control,final-inspection,maintenance-dashboard,maintenance-schedule,machine-history" data-chapter="quality"></div>
+            <div class="deck-footer">
+              <span>سبع شاشات من الفحص الأول للخامة حتى سجل صيانة الآلة.</span>
+              <button type="button" class="text-link" data-goto-gallery="quality">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="ch-hr" data-section data-nav="units" aria-labelledby="title-hr">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">04</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة الرابعة</p>
+              <h2 id="title-hr">الموارد البشرية والرواتب</h2>
+              <p class="chapter-lead">من حضور الموظف إلى قسيمة راتبه وتقييمه: ملف واحد، وسجل واضح، ودورة عمل لا تعتمد على الأوراق.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>الحضور والإجازات والسلف تُجمع من دفاتر ومكالمات، ثم يبدأ فريق الرواتب العملية الحسابية من جديد كل شهر. أما ملفات الموظفين فموزعة بين الإدارة والمالية.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>يجمع Ovanza App رحلة الموظف كاملة: يقدّم طلباته من الهاتف، ويعتمدها المسؤول في النظام، وتُستخدم البيانات ذاتها في الحضور والرواتب والتقييم.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="3">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg></span><span class="f-index">01</span></div>
+              <h3>الحضور والورديات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>سجل الحضور يُجمع نهاية الشهر.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>تسجيل حضور يومي على تقويم، وإدارة الورديات والجداول.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> حضور دقيق بلا تجميع يدوي.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19'/><circle cx='10' cy='8' r='3.2'/><path d='M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 5.2a3.2 3.2 0 0 1 0 5.6'/></svg></span><span class="f-index">02</span></div>
+              <h3>الخدمة الذاتية للموظف</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>طلبات الإجازة والسلفة والتصريح ورقية وتحتاج متابعة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>الموظف يطلب ويتابع من الهاتف: إجازات، سلف، تصاريح.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> طلبات أقل ضياعًا وانشغالًا للإدارة.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='2' y='6' width='20' height='12' rx='2'/><circle cx='12' cy='12' r='2.5'/><path d='M6 12h.01M18 12h.01'/></svg></span><span class="f-index">03</span></div>
+              <h3>الرواتب والقسائم</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الراتب يُحسب يدويًا من مصادر متعددة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>مراجعة مسير الرواتب والبدلات والاستقطاعات، وإظهار القسيمة للموظف.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> رواتب من بيانات واحدة وأخطاء أقل.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1.2'/></svg></span><span class="f-index">04</span></div>
+              <h3>الأداء والتقييم</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>التقييم عمل سنوي متأخر لا يغيّر شيئًا.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>لوحة أداء وتقييم دوري مرتبط بملف الموظف.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> ترقيات وتدريب على أساس قياس.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.18s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z'/><path d='M14 3v6h6M8 13h8M8 17h5'/></svg></span><span class="f-index">05</span></div>
+              <h3>الملف الوظيفي والمستندات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>ملف الموظف موزع بين الإدارات.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>بيانات شخصية ومهنية، ومستندات، وأصول، وتاريخ وظيفي في مكان واحد.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> ملف مكتمل لأي مراجعة أو تدقيق.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.22s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/></svg></span><span class="f-index">06</span></div>
+              <h3>تقارير الأفراد والعقود</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الإدارة لا ترى مخاطر الغياب وانتهاء العقود مبكرًا.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>تقرير إجازات، وتنبيهات للعقود القريبة من الانتهاء، ولوحة موارد بشرية.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> تجديد العقود وترتيب الغياب قبل حدوث الفجوة.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">إدارة الورديات</span><span class="extra-tag">رصيد الإجازات</span><span class="extra-tag">السلف</span><span class="extra-tag">التصاريح</span><span class="extra-tag">العقود</span><span class="extra-tag">الأصول</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="hr-dashboard,attendance,leave-report,payroll-dashboard,employee-salary,performance-dashboard,shift-management,employee-profile,employee-documents,employee-permits,my-advances,hr-workspace" data-chapter="hr"></div>
+            <div class="deck-footer">
+              <span>اثنتا عشرة شاشة من الحضور حتى مسير الرواتب وملف الموظف.</span>
+              <button type="button" class="text-link" data-goto-gallery="hr">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="ch-approvals" data-section data-nav="units" aria-labelledby="title-approvals">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">05</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة الخامسة</p>
+              <h2 id="title-approvals">الموافقات وسير القرار</h2>
+              <p class="chapter-lead">الاعتماد ليس رسالة في الواتساب؛ بل قرار له صاحب، وحدود، وأثر، وسجل.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>الطلبات تصل إلى المدير متناثرة عبر المكالمات والرسائل، فلا يعرف ما ينتظر قراره ولا من وافق على ماذا. وإذا غاب صاحب القرار تعطلت العملية كلها.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>يجعل Ovanza App لكل اعتماد مسارًا واضحًا: يظهر الطلب لصاحب الصلاحية فقط، ويُسجَّل القرار بسبب واضح، ويترتب على الاعتماد أثره مباشرة في الإجازة أو السلفة أو التصريح أو أمر الشراء.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="4">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='3' width='18' height='18' rx='3'/><path d='m8 12 2.5 2.5L16 9'/></svg></span><span class="f-index">01</span></div>
+              <h3>مركز قرار موحّد</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>المدير يبحث عن الطلبات بين الرسائل والمكالمات.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>الإجازات والسلف والتصاريح والمشتريات في قوائم واضحة لصاحب الصلاحية.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> لا طلب خارج عين المسؤول.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z'/><path d='M14 3v6h6M8 15l2.5 2.5L16 12'/></svg></span><span class="f-index">02</span></div>
+              <h3>اعتماد أو رفض موثق</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>القرار يُبلَّغ شفهيًا وتضيع تفاصيله.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>زر اعتماد أو رفض مع تسجيل سبب القرار.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> مساءلة واضحة وسبب مفهوم لكل قرار.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8'/><path d='M3 21v-5h5M21 3v5h-5'/></svg></span><span class="f-index">03</span></div>
+              <h3>ربط الطلب بأثره</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الطلب المعتمد لا يحرّك شيئًا في الإدارات الأخرى.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>الاعتماد يحدّث الرصيد أو يفتح أمر الشراء أو يصرف التصريح.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> إلغاء العمل الموازي بعد الاعتماد.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='10' width='16' height='11' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg></span><span class="f-index">04</span></div>
+              <h3>سجل القرارات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>لا مرجع موثوق عند المراجعة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>سجل زمني لكل طلب وقرار ومن اتخذه.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> شفافية كاملة وتدقيق بلا جهد إضافي.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">اعتمادات الاستراحات</span><span class="extra-tag">تفاصيل كل طلب قبل القرار</span><span class="extra-tag">أسباب الرفض</span><span class="extra-tag">سجل الموافقات</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="leave-approval,advance-approval,permit-approval,purchase-approvals" data-chapter="approvals"></div>
+            <div class="deck-footer">
+              <span>أربع شاشات لمركز القرارات: إجازة، سلفة، تصريح، ومشتريات.</span>
+              <button type="button" class="text-link" data-goto-gallery="approvals">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="ch-community" data-section data-nav="units" aria-labelledby="title-community">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">06</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة السادسة</p>
+              <h2 id="title-community">المجتمع والتواصل والإشعارات</h2>
+              <p class="chapter-lead">المحادثات التي تصنع العمل اليومي ليست أقل أهمية من أوامر الإنتاج — لذلك مكانها داخل النظام.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>عمل الفرق ينتقل إلى مجموعات واتساب متفرقة، فتضيع القرارات بين الرسائل، ويصعب الفصل بين ما يخص العمل وما هو شخصي.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>يوفر Ovanza App مساحة تواصل متكاملة: مجتمع للشركة، ومحادثات فرق منظمة، وتقويمًا للفعاليات، وإشعارات مضبوطة، مع سياسة واضحة للوسائط.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="3">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.6A8.5 8.5 0 1 1 21 12Z'/><path d='M8.5 11h.01M12 11h.01M15.5 11h.01'/></svg></span><span class="f-index">01</span></div>
+              <h3>مجتمع الشركة</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>المناسبات والنجاحات بلا مكان يجمعها.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>منشورات وتعليقات وبحث، واحتفالات وتكريم للمتميزين.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> انتماء أقوى وسجل للإنجازات.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'/></svg></span><span class="f-index">02</span></div>
+              <h3>محادثات العمل</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>النقاش المهني موزع في مجموعات متفرقة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>محادثات جماعية ورسائل صوتية ومجموعات بتفاصيل أعضائها.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> النقاش يبقى موثقًا وقابلًا للرجوع.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z'/></svg></span><span class="f-index">03</span></div>
+              <h3>الرسائل المحفوظة</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>المعلومة المهمة تُفقد بين مئات الرسائل.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>حفظ الرسائل والوصول إليها لاحقًا.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> لا تكرار للسؤال ولا فقد للمعلومة.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'/></svg></span><span class="f-index">04</span></div>
+              <h3>الإشعارات الذكية</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>التنبيه يفوته الموظف أو يغرق فيه.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>مركز إشعارات وإعدادات للأجهزة وتذكيرات الورديات.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> التنبيه المناسب يصل إلى الشخص المناسب.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.18s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M16 3v4M8 3v4M3 10h18'/></svg></span><span class="f-index">05</span></div>
+              <h3>التقويم والمناسبات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الفعاليات تُدار بملفات وجداول خارجية.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>تقويم موحد للفعاليات والمناسبات والاحتفالات.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> رؤية جماعية لالتزامات الفريق.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.22s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z'/><path d='m9 12 2 2 4-4'/></svg></span><span class="f-index">06</span></div>
+              <h3>سياسة الوسائط والخصوصية</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الوسائط تنتقل دون ضوابط واضحة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>سياسة وسائط المحادثات وإعدادات الحفظ والتنزيل.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> مرونة في التواصل داخل حدود واضحة.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">البحث في المجتمع</span><span class="extra-tag">شهادات التقدير</span><span class="extra-tag">لوحة التكريم</span><span class="extra-tag">محادثة جديدة</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="social-comments,chat-room,new-chat,group-details,saved-messages,community-search,calendar,celebrations,hall-of-fame,award-achievement,chat-media-policy,notifications,notification-settings" data-chapter="community"></div>
+            <div class="deck-footer">
+              <span>ثلاث عشرة شاشة للمجتمع والتواصل والإشعارات.</span>
+              <button type="button" class="text-link" data-goto-gallery="community">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="ch-sales" data-section data-nav="units" aria-labelledby="title-sales">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">07</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة السابعة</p>
+              <h2 id="title-sales">المبيعات والعملاء</h2>
+              <p class="chapter-lead">الطلب الذي يدخل لا يحتاج أن يعبر خمسة ملفات حتى يصل إلى الإنتاج والفاتورة.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>أوامر البيع تُسجَّل بطرق مختلفة، والمتبقي من الفواتير يحتاج متابعة منفصلة، فتتأخر وضوح الصورة بين المبيعات والإنتاج والإدارة.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>يربط Ovanza App العميل بأمر البيع بتفاصيله وفاتورته وبهامش ربحيته، فتصبح المبيعات سجلًا متصلًا يمكن الرجوع إليه في أي لحظة.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="4">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19'/><circle cx='10' cy='8' r='3.2'/><path d='M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 5.2a3.2 3.2 0 0 1 0 5.6'/></svg></span><span class="f-index">01</span></div>
+              <h3>دليل العملاء</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>بيانات العملاء موزعة بين الملفات.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>سجل موحد لبيانات العملاء ومعلومات التواصل.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> خدمة أسرع ومتابعة أدق.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 2 4 6v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4H6Z'/><path d='M4 6h16M8 10a4 4 0 0 0 8 0M8 16h8'/></svg></span><span class="f-index">02</span></div>
+              <h3>أوامر البيع</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>أوامر البيع تُكتب في نماذج خارجية.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>إنشاء أمر البيع ومتابعة تفاصيله وحالته من الهاتف أو الحاسوب.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> الطلب موثق من لحظته الأولى.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z'/><path d='M14 3v6h6M8 13h8M8 17h5'/></svg></span><span class="f-index">03</span></div>
+              <h3>الفواتير</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الفاتورة تحتاج مراجعة يدوية.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>عرض تفاصيل الفاتورة والكميات والخصومات والإجماليات.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> تحصيل أسرع ومطابقة أسهل.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m3 17 6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg></span><span class="f-index">04</span></div>
+              <h3>الربحية والتسعير</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>السعر يُحدَّد دون معرفة الهامش الحقيقي.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>ربط المبيعات بالتكاليف وتحليل هامش الربح.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> قرارات تسعير على أساس أرقام.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">نموذج أمر بيع</span><span class="extra-tag">حالة أمر البيع</span><span class="extra-tag">تفاصيل الفاتورة</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="customers,sales-orders,sales-order-detail,sales-order-form,invoice-detail" data-chapter="sales"></div>
+            <div class="deck-footer">
+              <span>خمس شاشات من العميل حتى الفاتورة.</span>
+              <button type="button" class="text-link" data-goto-gallery="sales">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="ch-reports" data-section data-nav="units" aria-labelledby="title-reports">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">08</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة الثامنة</p>
+              <h2 id="title-reports">التكاليف والتقارير</h2>
+              <p class="chapter-lead">التقرير ليس نهاية الشهر؛ بل المرآة التي تُقرأ كل يوم.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>التقارير تُجمع يدويًا بعد انتهاء الشهر، فتصل بصورة ناقصة ومتأخرة، ويصعب معرفة أثر التكلفة على قرار السعر أو الإنتاج.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>يبني Ovanza App التقارير من البيانات اليومية نفسها: تقارير الإنتاج والجودة والمخزون والموارد البشرية، وتكاليف المنتجات وهوامش الربح، في لوحة مركزية تجمعها.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="4">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/></svg></span><span class="f-index">01</span></div>
+              <h3>مركز التقارير</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>كل إدارة تصنع تقريرها بنفسها.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>لوحة تجمع ملخصات الإنتاج والجودة والموارد البشرية والمخزون.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> اجتماع واحد على أرقام واحدة.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 14l4-4'/><path d='M3.5 17a9.5 9.5 0 1 1 17 0'/></svg></span><span class="f-index">02</span></div>
+              <h3>تقارير الإنتاج والجودة</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الأرقام تُجمع يدويًا في نهاية الشهر.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>تقارير الإنتاج والجودة ومؤشرات الأداء من البيانات اليومية.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> معرفة أداء الشهر في وقته.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m12 3 9 5-9 5-9-5 9-5Z'/><path d='m3 12 9 5 9-5M3 16l9 5 9-5'/></svg></span><span class="f-index">03</span></div>
+              <h3>تقارير المخزون والموارد البشرية</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>قرارات تُبنى على بيانات منفصلة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>تقارير المخزون والإجازات والعقود في مكان واحد.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> رؤية كاملة بلا ملفات وسيطة.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='9' cy='9' r='6'/><path d='M15 7.5a6 6 0 1 1-7.5 7.5'/></svg></span><span class="f-index">04</span></div>
+              <h3>التكاليف وهامش الربح</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>التكلفة الحقيقية غير واضحة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>تقارير التكاليف وتحليل هامش الربح، وحساب تكلفة المنتج من قائمة المواد (BOM).</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> تسعير أذكى وإنتاج أربح.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">تقرير الإنتاج</span><span class="extra-tag">تقرير المخزون</span><span class="extra-tag">تقرير الموارد البشرية</span><span class="extra-tag">حاسبة تكاليف BOM</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="reports-dashboard,quality-report,costing-report,margin-analysis" data-chapter="reports"></div>
+            <div class="deck-footer">
+              <span>أربع شاشات من مركز التقارير إلى تحليل هامش الربح.</span>
+              <button type="button" class="text-link" data-goto-gallery="reports">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="ch-admin" data-section data-nav="units" aria-labelledby="title-admin">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">09</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة التاسعة</p>
+              <h2 id="title-admin">الإدارة والبيانات الأساسية</h2>
+              <p class="chapter-lead">النظام الجيد يقف على بيانات نظيفة: مستخدمون وأدوار وصلاحيات، ومواد وآلات وخطوط تُدار من مكان واحد.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>عند إضافة موظف أو خط أو منتج جديد تبدأ الطلبات بين الإدارات، وتتشعّب الصلاحيات دون مصفوفة واضحة، فيتسع أو يضيق الوصول بلا ضابط.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>يجعل Ovanza App الإدارة الفنية سهلة ومنضبطة: تعريف المستخدمين والأدوار، وربطهم بالأقسام، وإدارة البيانات الأساسية للمصنع من لوحة واحدة.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="4">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19'/><circle cx='10' cy='8' r='3.2'/><path d='M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 5.2a3.2 3.2 0 0 1 0 5.6'/></svg></span><span class="f-index">01</span></div>
+              <h3>المستخدمون والأدوار</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>كل مستخدم يرى كل شيء أو لا يرى شيئًا.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>إنشاء المستخدمين وربطهم بالأدوار والأقسام.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> كل شخص داخل حدود مسؤوليته.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='10' width='16' height='11' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg></span><span class="f-index">02</span></div>
+              <h3>مصفوفة الصلاحيات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الصلاحيات بلا مرجع واضح للمراجعة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>أدوار قابلة للتعريف وصلاحيات على مستوى الشاشة والإجراء.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> تحكم دقيق مبرهن عليه.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 21h18M4 21V10l5 3v-3l5 3V6h6v15'/><path d='M16 10h1M16 14h1M7 16h1'/></svg></span><span class="f-index">03</span></div>
+              <h3>البيانات الأساسية للتصنيع</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>بيانات الآلات والمنتجات موزعة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>المنتجات والخامات والآلات وخطوط الإنتاج والموردون.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> مصدر واحد يستخدمه الجميع.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/></svg></span><span class="f-index">04</span></div>
+              <h3>الهيكل الإداري والنظرة العامة</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>المدير يتنقل بين شاشات الإدارة لمتابعة الحالة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>لوحة إدارة شاملة، وأقسام ووظائف مرتبطة بالمستخدمين.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> إدارة أسرع وهيكل أوضح.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">الأقسام والوظائف</span><span class="extra-tag">أكواد المنتجات والخامات</span><span class="extra-tag">بيانات الموردين</span><span class="extra-tag">خطوط الإنتاج</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="admin-dashboard,user-management,role-permissions,permission-management,machine-management,product-management,raw-material-management,supplier-management,production-line-management" data-chapter="admin"></div>
+            <div class="deck-footer">
+              <span>تسع شاشات لإدارة المستخدمين والصلاحيات والبيانات الأساسية.</span>
+              <button type="button" class="text-link" data-goto-gallery="admin">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="ch-governance" data-section data-nav="units" aria-labelledby="title-governance">
+        <div class="shell">
+          <div class="chapter-head reveal">
+            <div class="chapter-num" aria-hidden="true">10</div>
+            <div class="chapter-head-main">
+              <p class="kicker">الوحدة العاشرة</p>
+              <h2 id="title-governance">الحوكمة والرقابة والاستمرارية</h2>
+              <p class="chapter-lead">النظام الذي لا يعرف من فعل ماذا، ولا يحفظ بياناته عند العطل، لا يمكن أن يكون أساسًا لإدارة مصنع.</p>
+            </div>
+          </div>
+          <div class="chapter-brief">
+            <div class="brief-card brief--pain reveal">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.3 3.6 2.2 17.5A2 2 0 0 0 3.9 20.5h16.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z'/><path d='M12 9v4M12 17h.01'/></svg></span>
+              <div><h4>المشكلة اليومية</h4><p>عند أي مراجعة أو خلاف لا يوجد سجل موثوق، والبيانات على جهاز واحد قد تضيع، والأرشفة تعتمد على الورق والمجلدات.</p></div>
+            </div>
+            <div class="brief-card brief--promise reveal" style="--d:0.06s">
+              <span class="b-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/></svg></span>
+              <div><h4>ما الذي يقدّمه Ovanza App</h4><p>يتعامل Ovanza App مع الحوكمة كجزء من التشغيل: سجلات النشاط والتدقيق، والنسخ الاحتياطي والتصدير، والأرشفة الإلكترونية، وإعدادات النظام ومراقبته.</p></div>
+            </div>
+          </div>
+          <div class="feature-grid" data-cols="4">
+            <article class="feature reveal">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 12h4l3-8 4 16 3-8h4'/></svg></span><span class="f-index">01</span></div>
+              <h3>النشاط والتدقيق</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>لا أحد يعرف من عدّل ماذا ومتى.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>سجل النشاط وسجل التدقيق للعمليات الحساسة والتغييرات.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> مساءلة كاملة وشفافية.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.04s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'/></svg></span><span class="f-index">02</span></div>
+              <h3>النسخ الاحتياطي والتصدير</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>البيانات عرضة للفقد أو الحبس.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>نسخ احتياطية منتظمة وتصدير للبيانات للمراجعة.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> استمرارية واستعداد للتدقيق.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.09s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='5' rx='1.5'/><path d='M5 9v11h14V9M10 13h4'/></svg></span><span class="f-index">03</span></div>
+              <h3>الأرشفة الإلكترونية</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>المستندات موزعة في دواليب ورقية.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>أرشفة المستندات والبحث فيها فورًا.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> مراجعة سريعة وحفظ تاريخي.</span></p>
+            </article>
+            <article class="feature reveal" style="--d:0.14s">
+              <div class="feature-top"><span class="f-icon"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3'/><path d='M1 14h6M9 8h6M17 16h6'/></svg></span><span class="f-index">04</span></div>
+              <h3>صحة النظام والإعدادات</h3>
+              <div class="feature-line feature-line--pain"><span class="fl-label">المشكلة</span><p>الأعطال تُكتشف متأخرًا وتجربة المستخدم موحدة بلا مرونة.</p></div>
+              <div class="feature-line feature-line--sol"><span class="fl-label">الحل في Ovanza App</span><p>إحصائيات النظام وصيانته وإعداداته، مع دخول محمي بكلمة المرور.</p></div>
+              <p class="feature-impact"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8Z'/></svg><span><b>الأثر الإداري:</b> تشغيل مطمئن وتجربة ملائمة لكل مستخدم.</span></p>
+            </article>
+          </div>
+          <div class="chapter-extras reveal"><b>ويشمل كذلك:</b> <span class="extra-tag">سجل النشاط</span><span class="extra-tag">تصدير البيانات</span><span class="extra-tag">إعدادات الإشعارات</span><span class="extra-tag">تسجيل الدخول وتغيير كلمة المرور</span></div>
+          
+          <div class="deck-wrap reveal" style="--d:.08s">
+            <div class="deck" data-deck="activity-logs,audit-logs,backup-management,data-export,archiving-dashboard,system-stats,system-maintenance,settings" data-chapter="governance"></div>
+            <div class="deck-footer">
+              <span>ثماني شاشات للحوكمة والرقابة والاستمرارية.</span>
+              <button type="button" class="text-link" data-goto-gallery="governance">استعرض شاشات الوحدة في المعرض <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<footer class="site-footer">
-  <div class="shell footer-inner">
-    <div class="footer-brand">
-      <img src="assets/mark.png" width="26" height="26" alt="">
-      <div>
-        <b>Ovanza App</b>
-        <small>نظام إدارة عمليات التصنيع</small>
+    <!-- ===================== GALLERY ===================== -->
+    <section class="gallery-section" id="gallery" data-section data-nav="gallery" aria-labelledby="gallery-title">
+      <div class="shell">
+        <div class="gallery-head reveal">
+          <div>
+            <p class="kicker">المعرض الكامل</p>
+            <h2 class="display" id="gallery-title">ثمان وثمانون شاشة حقيقية<br>من التطبيق.</h2>
+            <p class="lead">شاشات ملتقطة من Ovanza App الفعلي بالوضعين. اختر الوحدة، وبدّل بين الحاسوب والهاتف، ثم اضغط على أي شاشة لعرضها بحجمها الكامل.</p>
+          </div>
+          <div class="gallery-stats" aria-label="أرقام المعرض">
+            <div class="g-stat"><b>88</b><span>شاشة حقيقية</span></div>
+            <div class="g-stat"><b>10</b><span>وحدات</span></div>
+            <div class="g-stat"><b>2</b><span>وضعا عرض</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-bar" id="galleryBar">
+          <div class="gallery-bar-inner">
+            <div class="g-chips" id="galleryChips" role="group" aria-label="تصفية حسب الوحدة"></div>
+            <div class="g-row">
+              <div class="g-seg" id="galleryDevice" role="group" aria-label="وضع العرض">
+                <button type="button" data-gdevice="desktop" aria-pressed="true"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='12' rx='2'/><path d='M8 20h8M12 16v4'/></svg> الحاسوب</button>
+                <button type="button" data-gdevice="phone" aria-pressed="false"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='7' y='2' width='10' height='20' rx='2.5'/><path d='M11 18h2'/></svg> الهاتف</button>
+              </div>
+              <span class="g-count" id="galleryCount" aria-live="polite"></span>
+              <label class="g-search">
+                <span class="sr-only">ابحث في الشاشات</span>
+                <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='11' cy='11' r='7'/><path d='m20 20-4-4'/></svg>
+                <input id="gallerySearch" type="search" placeholder="ابحث باسم الشاشة أو الوصف…" autocomplete="off">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-grid is-desktop" id="galleryGrid" aria-live="off"></div>
+        <div class="gallery-empty" id="galleryEmpty" hidden>
+          <b>لا توجد شاشات مطابقة</b>
+          <span>جرّب تغيير الوحدة أو وضع العرض أو كلمة البحث.</span><br>
+          <button type="button" class="btn btn--outline-light" id="galleryReset">إعادة ضبط الفلاتر</button>
+        </div>
+        <div class="gallery-more" id="galleryMore" hidden>
+          <button type="button" class="btn btn--outline-light" id="galleryMoreBtn">عرض المزيد من الشاشات</button>
+        </div>
+        <p class="data-note" style="margin-top:26px;color:#7F95AA;font-size:12px;">جميع الشاشات من الإصدار 1.0.2 — الأسماء والأرقام المعروضة تجريبية للعرض. لا يشمل المعرض شاشات الدخول والنماذج الفارغة وحالات الخطأ.</p>
+      </div>
+    </section>
+
+    <!-- ===================== PROPOSAL ===================== -->
+    <section class="section proposal-section" id="proposal" data-section data-nav="proposal" aria-labelledby="proposal-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="kicker">المقترح التنفيذي</p>
+          <h2 class="display" id="proposal-title">لا أطلب تعميمًا فوريًا.<br>أطلب ثلاثين يومًا… وخط إنتاج واحدًا.</h2>
+          <p class="lead">أفضل طريقة للحكم على نظام إدارة هي أن تُدار به ورديات حقيقية. التجربة المحدودة تحدّ من المخاطر، وتسمح لنا بالتعلم والتصحيح قبل أي تعميم على المصنع.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="t-card reveal">
+            <div class="t-top"><span class="t-badge">الأسبوع الأول</span><span class="t-step">1</span></div>
+            <h3>التهيئة</h3>
+            <p>تحديد الأدوار والصلاحيات، وإدخال البيانات الأساسية للخط المختار، وتدريب المشرفين والموظفين على المهام اليومية.</p>
+          </article>
+          <article class="t-card reveal" style="--d:.06s">
+            <div class="t-top"><span class="t-badge">الأسبوعان الثاني والثالث</span><span class="t-step">2</span></div>
+            <h3>التشغيل الفعلي</h3>
+            <p>تسجيل الورديات والإنتاج والهالك والجودة والاعتمادات يوميًا من المستخدمين الحقيقيين، بمتابعة أسبوعية من مطوّر التطبيق.</p>
+          </article>
+          <article class="t-card reveal" style="--d:.12s">
+            <div class="t-top"><span class="t-badge">الأسبوع الرابع</span><span class="t-step">3</span></div>
+            <h3>القياس والقرار</h3>
+            <p>مراجعة المؤشرات مع الإدارة، وتحديد ما تحقق، ثم اتخاذ قرار التعميم أو التعديل أو التوقف بناءً على النتائج.</p>
+          </article>
+        </div>
+
+        <div class="proposal-lists">
+          <article class="plist reveal">
+            <h3><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='3' width='18' height='18' rx='3'/><path d='m8 12 2.5 2.5L16 9'/></svg> المطلوب من الإدارة</h3>
+            <ul>
+              <li><span class="li-ico">1</span><span>الموافقة على بدء التجربة التشغيلية المحدودة.</span></li><li><span class="li-ico">2</span><span>اختيار خط إنتاج واحد وفريق عمل محدد.</span></li><li><span class="li-ico">3</span><span>تبنّي المشرفين لتسجيل العمل اليومي خلال التجربة.</span></li><li><span class="li-ico">4</span><span>حضور اجتماع مراجعة في ختام الثلاثين يومًا.</span></li>
+            </ul>
+          </article>
+          <article class="plist plist--commit reveal" style="--d:.06s">
+            <h3><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z'/><path d='m9 12 2 2 4-4'/></svg> التزامات مطوّر التطبيق</h3>
+            <ul>
+              <li><span class="li-ico">1</span><span>تهيئة النظام وإدخال البيانات الأساسية للخط المختار.</span></li><li><span class="li-ico">2</span><span>تدريب المشرفين والموظفين على المهام اليومية.</span></li><li><span class="li-ico">3</span><span>مرافقة الفريق طوال فترة التجربة وتقديم الدعم المباشر.</span></li><li><span class="li-ico">4</span><span>إعداد تقرير ختامي بالمؤشرات والملاحظات والقرار المقترح.</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="measures-box reveal">
+          <h3>مؤشرات الحكم على التجربة</h3>
+          <div class="measures-grid">
+            <div class="measure"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m5 12 4.5 4.5L19 7'/></svg><span>اكتمال تسجيل الورديات والإنتاج يوميًا.</span></div><div class="measure"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m5 12 4.5 4.5L19 7'/></svg><span>زمن الوصول إلى قرار الاعتماد.</span></div><div class="measure"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m5 12 4.5 4.5L19 7'/></svg><span>وضوح رصيد المخزون وتنبيهات الصلاحية.</span></div><div class="measure"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m5 12 4.5 4.5L19 7'/></svg><span>جودة بيانات الفحوصات والصيانة.</span></div><div class="measure"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m5 12 4.5 4.5L19 7'/></svg><span>رضا المستخدمين وسهولة الاستخدام.</span></div><div class="measure"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m5 12 4.5 4.5L19 7'/></svg><span>جاهزية تقرير الإدارة في وقته.</span></div>
+          </div>
+        </div>
+
+        <div class="decision reveal">
+          <div>
+            <p class="kicker">القرار المطلوب</p>
+            <h2>الموافقة على تجربة تشغيلية <span class="hl">لثلاثين يومًا</span> على خط إنتاج واحد.</h2>
+            <p>قرار واحد محدود يفتح الباب لقياس Ovanza App على أرض المصنع: نبدأ بخط واحد، ونحدد مسؤولًا للتجربة، ثم نجتمع في ختام الشهر أمام مؤشرات واضحة لنقرر التعميم أو التعديل.</p>
+          </div>
+          <div class="decision-sign">
+            <span class="ds-mark"><img src="assets/mark.png" alt="" width="34" height="34"></span>
+            <div>
+              <b>مطوّر Ovanza App</b>
+              <small>Ovanza — نظام إدارة عمليات التصنيع<br>الإصدار 1.0.2</small>
+            </div>
+            <p class="decision-note">هذا الملف منشور للمراجعة العامة. جميع الأسماء والأرقام المعروضة تجريبية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-inner">
+        <a class="footer-brand" href="#top" aria-label="Ovanza App — العودة إلى الأعلى">
+          <img src="assets/mark.png" alt="" width="30" height="30">
+          <span><b>Ovanza App</b><small>نظام إدارة عمليات التصنيع</small></span>
+        </a>
+        <nav class="footer-nav" aria-label="روابط الملف">
+          <a href="#top">البداية</a>
+          <a href="#overview">الوحدات</a>
+          <a href="#gallery">المعرض</a>
+          <a href="#proposal">المقترح</a>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 Ovanza · صُنع في مصر · الإصدار 1.0.2</span>
+        <span>ملف العرض العام · البيانات المعروضة تجريبية</span>
       </div>
     </div>
-    <div class="footer-meta">
-      <span>© 2026 Ovanza</span>
-      <i aria-hidden="true"></i>
-      <span>صُنع في مصر</span>
-      <i aria-hidden="true"></i>
-      <span class="mono">v1.0.2</span>
+  </footer>
+
+  <!-- ===================== INDEX DIALOG ===================== -->
+  <dialog class="index-dialog" id="indexDialog" aria-labelledby="indexTitle">
+    <div class="idx-panel">
+      <div class="idx-head">
+        <div class="idx-title"><img src="assets/app-icon.png" alt="" width="30" height="30"><b id="indexTitle">فهرس العرض</b></div>
+        <button class="icon-btn icon-btn--paper" type="button" id="indexClose" aria-label="إغلاق الفهرس"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 6l12 12M18 6 6 18'/></svg></button>
+      </div>
+      <p class="idx-lead">عرض من مطوّر Ovanza App إلى إدارة الشركة — 22 وحدة وظيفية و88 شاشة حقيقية على الهاتف والحاسوب.</p>
+      <div class="idx-quick" aria-label="روابط سريعة">
+        <a href="#letter">الرسالة</a>
+        <a href="#summary">الملخص</a>
+        <a href="#gallery">المعرض</a>
+        <a href="#proposal">المقترح</a>
+      </div>
+      <nav class="idx-list" aria-label="وحدات النظام">
+        <a class="idx-item" href="#overview"><span class="in">00</span><b>نظرة القيادة</b><small>4 شاشات</small></a>
+        <a class="idx-item" href="#ch-production"><span class="in">01</span><b>الإنتاج والتصنيع</b><small>15 شاشة</small></a>
+        <a class="idx-item" href="#ch-inventory"><span class="in">02</span><b>المخزون والمشتريات والمستودعات</b><small>7 شاشة</small></a>
+        <a class="idx-item" href="#ch-quality"><span class="in">03</span><b>الجودة والصيانة</b><small>7 شاشة</small></a>
+        <a class="idx-item" href="#ch-hr"><span class="in">04</span><b>الموارد البشرية والرواتب</b><small>12 شاشة</small></a>
+        <a class="idx-item" href="#ch-approvals"><span class="in">05</span><b>الموافقات وسير القرار</b><small>4 شاشة</small></a>
+        <a class="idx-item" href="#ch-community"><span class="in">06</span><b>المجتمع والتواصل والإشعارات</b><small>13 شاشة</small></a>
+        <a class="idx-item" href="#ch-sales"><span class="in">07</span><b>المبيعات والعملاء</b><small>5 شاشة</small></a>
+        <a class="idx-item" href="#ch-reports"><span class="in">08</span><b>التكاليف والتقارير</b><small>4 شاشة</small></a>
+        <a class="idx-item" href="#ch-admin"><span class="in">09</span><b>الإدارة والبيانات الأساسية</b><small>9 شاشة</small></a>
+        <a class="idx-item" href="#ch-governance"><span class="in">10</span><b>الحوكمة والرقابة والاستمرارية</b><small>8 شاشة</small></a>
+      </nav>
+      <div class="idx-foot">مراجعة عامة · البيانات تجريبية · الإصدار 1.0.2</div>
     </div>
-  </div>
-</footer>
+  </dialog>
 
-<script>
-(function () {
-  var header = document.getElementById('siteHeader');
-  var onScroll = function () {
-    if (window.scrollY > 8) header.classList.add('scrolled');
-    else header.classList.remove('scrolled');
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  <!-- ===================== LIGHTBOX ===================== -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+    <div class="lb-shell">
+      <div class="lb-head">
+        <div class="lb-title-wrap">
+          <span class="lb-chapter" id="lightboxChapter"></span>
+          <h2 class="lb-title" id="lightboxTitle"></h2>
+        </div>
+        <div class="lb-actions">
+          <button class="icon-btn" type="button" id="lightboxClose" aria-label="إغلاق الشاشة"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 6l12 12M18 6 6 18'/></svg></button>
+        </div>
+      </div>
+      <div class="lb-stage" id="lightboxStage" data-view="desktop">
+        <figure class="lb-fig lb-fig--desktop">
+          <img id="lightboxDesktopImg" alt="" width="1280" height="800">
+          <figcaption>على الحاسوب</figcaption>
+        </figure>
+        <figure class="lb-fig lb-fig--phone">
+          <img id="lightboxPhoneImg" alt="" width="390" height="1000">
+          <figcaption>على الهاتف</figcaption>
+        </figure>
+      </div>
+      <div class="lb-foot">
+        <p class="lb-desc" id="lightboxDesc"></p>
+        <div class="lb-controls">
+          <div class="g-seg" id="lightboxModes" role="group" aria-label="طريقة العرض">
+            <button type="button" data-lbmode="desktop" aria-pressed="true"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='12' rx='2'/><path d='M8 20h8M12 16v4'/></svg> الحاسوب</button>
+            <button type="button" data-lbmode="phone" aria-pressed="false"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='7' y='2' width='10' height='20' rx='2.5'/><path d='M11 18h2'/></svg> الهاتف</button>
+            <button type="button" data-lbmode="both" aria-pressed="false">معًا</button>
+          </div>
+          <div class="lb-nav">
+            <button class="icon-btn" type="button" id="lightboxPrev" aria-label="الشاشة السابقة"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12h14M13 6l6 6-6 6'/></svg></button>
+            <span class="lb-counter" id="lightboxCounter" aria-live="polite"></span>
+            <button class="icon-btn" type="button" id="lightboxNext" aria-label="الشاشة التالية"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 18l-6-6 6-6'/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
-  var items = document.querySelectorAll('[data-reveal]');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  items.forEach(function (el) { io.observe(el); });
-})();
-</script>
+  <noscript>
+    <div style="position:fixed;inset-inline:0;bottom:0;z-index:999;padding:14px 18px;background:#FFF3CD;color:#3B2A00;text-align:center;font-size:14px;">
+      هذه الصفحة تحتاج إلى تفعيل JavaScript لعرض أجهزة الشاشات التفاعلية والمعرض.
+    </div>
+  </noscript>
+
+  <script src="assets/screens.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
