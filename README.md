@@ -1,7 +1,7 @@
 # Ovanza ERP — ملف العرض العام
 
 عرض Ovanza ERP لإدارة الشركة، منشور للمراجعة العامة على:
-https://saqr-sayed.github.io/ovanza-app/
+https://saqr-sayed.github.io/ovanza-erp/
 
 يعمل العرض بالكامل دون إنترنت (ما عدا تحميل الصفحة نفسها)، ويدعم `file://` والمعاينة المحلية.
 
