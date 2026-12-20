@@ -6,7 +6,7 @@ window.PITCH_CHAPTERS = [
     "title": "نظرة القيادة",
     "short": "نظرة القيادة",
     "desc": "لوحة القيادة التنفيذية وواجهات الهاتف حسب الدور",
-    "count": 4
+    "count": 3
   },
   {
     "key": "production",
@@ -123,18 +123,6 @@ window.PITCH_SCREENS = [
     "chapterNum": "",
     "chapterShort": "نظرة القيادة",
     "desc": "تبويبات تتشكل وفق دور المستخدم: الرئيسية، الإنتاج، الأقسام، المجتمع — بلا ازدحام ولا خيارات لا تخصه.",
-    "modes": [
-      "phone"
-    ]
-  },
-  {
-    "id": "phone-services",
-    "title": "بوابة الخدمات لأدوار الخدمة",
-    "chapter": "overview",
-    "chapterTitle": "نظرة القيادة",
-    "chapterNum": "",
-    "chapterShort": "نظرة القيادة",
-    "desc": "واجهة مبسطة لأدوار الخدمات: الحضور والإجراءات اليومية والتنبيهات في شاشة واحدة.",
     "modes": [
       "phone"
     ]
