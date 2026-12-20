@@ -1,4 +1,4 @@
-/* Ovanza App — presentation interactions (vanilla JS, offline) */
+/* Ovanza ERP — presentation interactions (vanilla JS, offline) */
 (function () {
   'use strict';
 
@@ -188,7 +188,7 @@
         '<div class="deck-devices">',
           '<figure class="device device--desktop">',
             '<div class="browser">',
-              '<div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-title"><img src="assets/mark.png" alt="" width="12" height="12">Ovanza App</span></div>',
+              '<div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-title"><img src="assets/mark.png" alt="" width="12" height="12">Ovanza ERP</span></div>',
               '<img data-img="desktop" width="1280" height="800" alt="" decoding="async">',
             '</div>',
             '<figcaption>على الحاسوب</figcaption>',

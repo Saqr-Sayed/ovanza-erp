@@ -1,4 +1,4 @@
-/* Ovanza App presentation — screen catalog (demo data) */
+/* Ovanza ERP presentation — screen catalog (demo data) */
 window.PITCH_CHAPTERS = [
   {
     "key": "overview",
